@@ -10,9 +10,12 @@ const repository = env("GITHUB_REPOSITORY");
 const owner = repository.split("/")[0];
 const projectNumber = Number(env("PROJECT_NUMBER"));
 const projectToken = env("PROJECT_TOKEN");
-const fireUrl = new URL(env("CLAUDE_FIRE_URL"));
-const fireToken = env("CLAUDE_FIRE_TOKEN");
-if (fireUrl.origin !== "https://api.anthropic.com") throw new Error("CLAUDE_FIRE_URL klopt niet");
+// Zonder deze twee werkt het bord bij, maar start Claude niet vanzelf.
+const fireUrl = process.env.CLAUDE_FIRE_URL ? new URL(process.env.CLAUDE_FIRE_URL) : null;
+const fireToken = process.env.CLAUDE_FIRE_TOKEN;
+if (fireUrl && fireUrl.origin !== "https://api.anthropic.com") {
+  throw new Error("CLAUDE_FIRE_URL klopt niet");
+}
 
 async function graphql(query, variables) {
   const response = await fetch("https://api.github.com/graphql", {
@@ -103,6 +106,15 @@ async function move(card, to) {
   console.log(`#${card.number} naar ${to}`);
 }
 
+async function loadBranches() {
+  const response = await fetch(
+    `https://api.github.com/repos/${repository}/git/matching-refs/heads/story/`,
+    { headers: { Authorization: `Bearer ${env("GITHUB_TOKEN")}` } },
+  );
+  if (!response.ok) throw new Error(`Branches: ${response.status}`);
+  return (await response.json()).map(({ ref }) => ref.replace("refs/heads/", ""));
+}
+
 async function removeNeedsInput(card) {
   const response = await fetch(
     `https://api.github.com/repos/${repository}/issues/${card.number}/labels/needs-input`,
@@ -111,12 +123,14 @@ async function removeNeedsInput(card) {
   if (!response.ok && response.status !== 404) throw new Error(`Label: ${response.status}`);
 }
 
-const { moves, start, notes } = plan(cards, repository);
+const { moves, start, notes } = plan(cards, repository, await loadBranches());
 for (const note of notes) console.log(note);
 for (const { card, to } of moves) await move(card, to);
 
 if (!start) {
   console.log("Niets te starten");
+} else if (!fireUrl || !fireToken) {
+  console.log(`#${start.number} staat klaar, maar automatisch starten is nog niet ingesteld`);
 } else {
   if (start.labels.includes("needs-input")) await removeNeedsInput(start);
   // Eerst verplaatsen, zodat een volgende controle dezelfde story niet nog eens start.

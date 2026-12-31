@@ -14,7 +14,11 @@ Heeft Claude een vraag, dan staat die in het issue en gaat de story terug naar B
 
 GitHub meldt het verslepen niet zelf. Daarom kijkt `.github/workflows/board.yml` elke 10 minuten op het bord. Direct starten kan via Actions, "Start story vanaf bord", Run workflow.
 
+Bouwen we een story in een chat, dan volgt het bord ook. Een branch als `story/03-reisquiz` zet de kaart op In progress, een open pull request zet hem op In review.
+
 ## Eenmalig instellen
+
+Alleen het bord laten meebewegen? Doe dan stap 2, stap 3 met alleen `PROJECT_TOKEN`, en stap 4. Voor het automatisch starten heb je alles nodig.
 
 1. **Claude-taak:** maak op https://claude.ai/code/routines een cloudtaak voor deze repo, zonder connectors. Gebruik de opdracht hieronder. Voeg een **API**-trigger toe en bewaar de URL en het token.
 2. **GitHub-token:** maak op https://github.com/settings/tokens een classic token met alleen het recht `project` en een einddatum.

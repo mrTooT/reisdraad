@@ -2,6 +2,8 @@ name: Start story vanaf bord
 on:
   schedule:
     - cron: "*/10 * * * *"
+  push:
+    branches: ["story/**"]
   workflow_dispatch:
 permissions:
   contents: read

@@ -44,6 +44,18 @@ describe("starten vanaf het bord", () => {
     expect(plan([blocked], repo).start).toBeNull();
     expect(plan([card(1, "Done", { open: false }), blocked], repo).start.number).toBe(4);
   });
+  it("volgt werk dat buiten het bord is begonnen", () => {
+    const started = plan([card(3, "Backlog"), card(4, "Ready")], repo, ["story/03-reisquiz"]);
+    expect(started.moves.map(({ to }: { to: string }) => to)).toEqual(["In progress"]);
+    expect(started.start).toBeNull();
+    const reviewed = plan([card(3, "Backlog", { hasOpenPullRequest: true }), card(4, "Ready")], repo, ["story/03-reisquiz"]);
+    expect(reviewed.moves.map(({ to }: { to: string }) => to)).toEqual(["In review"]);
+    expect(reviewed.start.number).toBe(4);
+  });
+  it("laat een story met een vraag in Backlog staan", () => {
+    const asked = card(3, "Backlog", { labels: ["needs-input"] });
+    expect(plan([asked], repo, ["story/03-reisquiz"]).moves).toEqual([]);
+  });
   it("negeert kaarten uit een andere repo", () => {
     expect(plan([card(1, "Ready", { repository: "iemand/anders" })], repo).start).toBeNull();
   });
