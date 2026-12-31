@@ -21,3 +21,13 @@ export function formatPrice(
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+export function formatMonth(month: number, locale: Locale): string {
+  return new Intl.DateTimeFormat(locales[locale].intl, { month: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(2027, month - 1, 1)),
+  );
+}
+
+export function formatList(items: string[], locale: Locale): string {
+  return new Intl.ListFormat(locales[locale].intl, { type: "conjunction" }).format(items);
+}

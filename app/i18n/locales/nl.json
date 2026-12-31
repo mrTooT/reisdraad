@@ -9,7 +9,8 @@
   "home": {
     "title": "Weken weg, zonder dertig tabbladen open",
     "intro": "{{brand}} helpt je een bestemming te kiezen, maakt een route die je zelf kunt verschuiven en laat onderweg zien wat er vandaag op het programma staat.",
-    "status": "We zijn nog aan het bouwen. Zo kan een reisdag eruitzien."
+    "status": "Zes vragen, ongeveer een minuut. Je hebt geen account nodig.",
+    "cta": "Ontdek waar je heen wilt"
   },
   "today": {
     "label": "Voorbeeld van een reisdag",
@@ -51,7 +52,8 @@
       "mildSummer": "Milde zomer",
       "rainySeason": "Regentijd",
       "snow": "Sneeuw en kou",
-      "typhoons": "Kans op tyfoons"
+      "typhoons": "Kans op tyfoons",
+      "mildAndDry": "Mild en droog"
     },
     "interest": {
       "art": "Kunst",
@@ -63,6 +65,74 @@
       "nature": "Natuur",
       "wildlife": "Dieren in het wild",
       "winterSports": "Wintersport"
+    }
+  },
+  "quiz": {
+    "metaTitle": "Waar gaat je reis heen? | {{brand}}",
+    "metaDescription": "Beantwoord zes vragen en zie welke bestemmingen bij je passen, met de nadelen erbij.",
+    "progress": "Vraag {{current}} van {{total}}",
+    "any": "Maakt niet uit",
+    "back": "Vorige vraag",
+    "restart": "Opnieuw beginnen",
+    "climate": {
+      "question": "Sneeuw of zon?",
+      "snow": "Sneeuw onder mijn schoenen",
+      "sun": "Zon op mijn gezicht",
+      "mild": "Lekker mild, niet te heet"
+    },
+    "pace": {
+      "question": "Actief of chill?",
+      "active": "Eropuit, het liefst elke dag",
+      "relaxed": "Hangmat, boek, niks moet"
+    },
+    "focus": {
+      "question": "Waar word je het blijst van?",
+      "food": "Eten, van streetfood tot sterren",
+      "nature": "Natuur en dieren",
+      "culture": "Cultuur en steden",
+      "beach": "Strand en zee"
+    },
+    "budget": {
+      "question": "Hoe wil je reizen?",
+      "low": "Slim en voordelig",
+      "middle": "Comfortabel, zonder gek te doen",
+      "high": "Het mag wat kosten"
+    },
+    "month": {
+      "question": "Wanneer wil je weg?"
+    },
+    "weeks": {
+      "question": "Hoe lang ga je?",
+      "2": "Twee weken",
+      "3": "Drie weken",
+      "4": "Een maand",
+      "6": "Langer dan een maand"
+    },
+    "result": {
+      "title_one": "Deze bestemming past bij je",
+      "title_other": "Deze {{count}} bestemmingen passen bij je",
+      "none": "Deze combinatie hebben we nog niet",
+      "few": "We hebben nog maar een paar bestemmingen uitgezocht en laten geen slechte match zien. Pas gerust een antwoord aan.",
+      "fit": {
+        "great": "Past goed bij je",
+        "partly": "Past deels"
+      },
+      "weather": "Het juiste weer in {{regions}}. Goede maanden: {{months}}.",
+      "pro": {
+        "focus": "Sterk in waar jij blij van wordt",
+        "pace": "Past bij jouw tempo",
+        "budget": "Past bij hoe je wilt reizen",
+        "weeks": "Je hebt er genoeg tijd voor"
+      },
+      "against": "Goed om te weten",
+      "con": {
+        "weather": "Niet in de maand die je koos, wel in {{months}}",
+        "focus": "Niet de sterkste plek voor waar jij blij van wordt",
+        "budget": "Duurder dan je zoekt",
+        "weeks_one": "Je hebt er minstens {{count}} week voor nodig",
+        "weeks_other": "Je hebt er minstens {{count}} weken voor nodig"
+      },
+      "place": "Minder bekend: {{place}}"
     }
   },
   "error": {

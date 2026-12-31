@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { ExampleDay } from "~/components/example-day";
 import { localeFromPath } from "~/i18n/config";
 import { createI18n } from "~/i18n/create-i18n";
@@ -12,7 +13,7 @@ export function meta({ location }: Route.MetaArgs) {
   ];
 }
 
-export default function Home() {
+export default function Home({ params }: Route.ComponentProps) {
   const { t } = useTranslation();
 
   return (
@@ -22,7 +23,13 @@ export default function Home() {
           {t("home.title")}
         </h1>
         <p className="mt-6 max-w-[52ch] text-lg leading-relaxed">{t("home.intro")}</p>
-        <p className="mt-6 max-w-[52ch] text-muted">{t("home.status")}</p>
+        <Link
+          to={`/${params.locale}/quiz`}
+          className="mt-8 inline-flex min-h-14 items-center rounded-2xl bg-ink px-7 text-lg font-bold text-surface hover:bg-thread-blue"
+        >
+          {t("home.cta")}
+        </Link>
+        <p className="mt-4 max-w-[52ch] text-muted">{t("home.status")}</p>
       </section>
       <ExampleDay />
     </div>

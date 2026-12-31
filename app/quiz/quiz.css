@@ -1,0 +1,239 @@
+.quiz {
+  display: grid;
+  grid-template-rows: 34svh auto;
+}
+.landscape {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.quiz-panel {
+  padding: 2rem 1.25rem 3rem;
+}
+@media (min-width: 64rem) {
+  .quiz {
+    grid-template: auto / minmax(0, 1fr) minmax(0, 1fr);
+    min-height: calc(100svh - 5rem);
+  }
+  .landscape {
+    order: 1;
+    position: sticky;
+    top: 0;
+    height: calc(100svh - 5rem);
+    border-top-left-radius: 2.5rem;
+  }
+  .quiz-panel {
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 36rem;
+    padding: 2rem 3rem 3rem 2rem;
+  }
+}
+
+.quiz-option {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 650;
+  font-size: 1.125rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+.quiz-option:hover {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+.quiz-option:active {
+  transform: scale(0.98);
+}
+
+/* Landschap: elke laag staat klaar en verschijnt bij het juiste antwoord. */
+.sky {
+  fill: #c4dce3;
+  transition: fill 900ms;
+}
+.sun {
+  fill: #fff3cf;
+  transform: translateY(170px);
+  transition:
+    transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    fill 900ms;
+}
+.ridge-back {
+  fill: #7fa3ae;
+  transition: fill 900ms;
+}
+.ridge-front {
+  fill: #4d7a80;
+  transition: fill 900ms;
+}
+.ground {
+  fill: #2f5f5b;
+  transition: fill 900ms;
+}
+[data-climate="sun"] .sky {
+  fill: #ffd694;
+}
+[data-climate="sun"] .sun {
+  fill: #f0762b;
+  transform: none;
+}
+[data-climate="sun"] .ridge-back {
+  fill: #e39a6b;
+}
+[data-climate="sun"] .ridge-front {
+  fill: #b9654c;
+}
+[data-climate="sun"] .ground {
+  fill: #e9c07c;
+}
+[data-climate="snow"] .sky {
+  fill: #a9c4dc;
+}
+[data-climate="snow"] .sun {
+  transform: translateY(60px);
+}
+[data-climate="snow"] .ridge-back {
+  fill: #6d8fb0;
+}
+[data-climate="snow"] .ridge-front {
+  fill: #48698c;
+}
+[data-climate="mild"] .sky {
+  fill: #d3e8d2;
+}
+[data-climate="mild"] .sun {
+  fill: #f7c64a;
+  transform: translateY(40px);
+}
+[data-climate="mild"] .ridge-back {
+  fill: #86b59b;
+}
+[data-climate="mild"] .ridge-front {
+  fill: #4f8f74;
+}
+
+.layer {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 500ms,
+    transform 800ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.layer.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-step {
+    animation: step-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .is-on .flake {
+    animation: fall linear infinite;
+  }
+  .is-on .palm {
+    transform-origin: 0 0;
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .is-on .hammock {
+    transform-origin: 178px 525px;
+    animation: rock 2.8s ease-in-out infinite alternate;
+  }
+  .is-on .steam {
+    animation: steam 2.4s ease-in-out infinite alternate;
+  }
+  .is-on .wave {
+    animation: wave 4s linear infinite;
+  }
+  .is-on .balloon {
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .is-on .birds {
+    animation: fly 9s ease-in-out infinite alternate;
+  }
+  .is-on .hiker {
+    animation: hike 9s linear infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landscape *,
+  .quiz-option {
+    transition: none;
+  }
+}
+.hiker {
+  offset-path: path("M120 640C230 600 200 540 300 520S400 440 458 384");
+  offset-distance: 48%;
+  offset-rotate: 0deg;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+@keyframes fall {
+  from {
+    transform: translate(0, -20px);
+  }
+  to {
+    transform: translate(40px, 730px);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes rock {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes steam {
+  from {
+    transform: translateY(6px);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+@keyframes wave {
+  to {
+    transform: translateX(100px);
+  }
+}
+@keyframes float {
+  to {
+    transform: translate(16px, -18px);
+  }
+}
+@keyframes fly {
+  to {
+    transform: translate(70px, -14px);
+  }
+}
+@keyframes hike {
+  from {
+    offset-distance: 4%;
+  }
+  to {
+    offset-distance: 94%;
+  }
+}

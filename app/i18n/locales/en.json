@@ -9,7 +9,8 @@
   "home": {
     "title": "Weeks away, without thirty open tabs",
     "intro": "{{brand}} helps you pick a destination, builds a route you can rearrange and shows you what today holds while you travel.",
-    "status": "We are still building. This is what a day on the road could look like."
+    "status": "Six questions, about a minute. No account needed.",
+    "cta": "Find out where to go"
   },
   "today": {
     "label": "Example of a travel day",
@@ -51,7 +52,8 @@
       "mildSummer": "Mild summer",
       "rainySeason": "Rainy season",
       "snow": "Snow and cold",
-      "typhoons": "Risk of typhoons"
+      "typhoons": "Risk of typhoons",
+      "mildAndDry": "Mild and dry"
     },
     "interest": {
       "art": "Art",
@@ -63,6 +65,74 @@
       "nature": "Nature",
       "wildlife": "Wildlife",
       "winterSports": "Winter sports"
+    }
+  },
+  "quiz": {
+    "metaTitle": "Where will your trip take you? | {{brand}}",
+    "metaDescription": "Answer six questions and see which destinations suit you, downsides included.",
+    "progress": "Question {{current}} of {{total}}",
+    "any": "I don't mind",
+    "back": "Previous question",
+    "restart": "Start again",
+    "climate": {
+      "question": "Snow or sun?",
+      "snow": "Snow under my boots",
+      "sun": "Sun on my face",
+      "mild": "Nice and mild, not too hot"
+    },
+    "pace": {
+      "question": "Active or relaxed?",
+      "active": "Out and about, ideally every day",
+      "relaxed": "Hammock, book, no plans"
+    },
+    "focus": {
+      "question": "What makes you happiest?",
+      "food": "Food, from street stalls to stars",
+      "nature": "Nature and wildlife",
+      "culture": "Culture and cities",
+      "beach": "Beach and sea"
+    },
+    "budget": {
+      "question": "How do you like to travel?",
+      "low": "Smart and affordable",
+      "middle": "Comfortable, within reason",
+      "high": "Happy to spend a bit more"
+    },
+    "month": {
+      "question": "When do you want to go?"
+    },
+    "weeks": {
+      "question": "How long will you be away?",
+      "2": "Two weeks",
+      "3": "Three weeks",
+      "4": "A month",
+      "6": "More than a month"
+    },
+    "result": {
+      "title_one": "This destination suits you",
+      "title_other": "These {{count}} destinations suit you",
+      "none": "We don't have this combination yet",
+      "few": "We have only researched a few destinations so far, and we don't show poor matches. Feel free to change an answer.",
+      "fit": {
+        "great": "A good match",
+        "partly": "A partial match"
+      },
+      "weather": "The right weather in {{regions}}. Good months: {{months}}.",
+      "pro": {
+        "focus": "Strong on what makes you happy",
+        "pace": "Suits your pace",
+        "budget": "Suits how you like to travel",
+        "weeks": "You have enough time for it"
+      },
+      "against": "Good to know",
+      "con": {
+        "weather": "Not in the month you picked, but good in {{months}}",
+        "focus": "Not the strongest place for what makes you happy",
+        "budget": "More expensive than you want",
+        "weeks_one": "You need at least {{count}} week",
+        "weeks_other": "You need at least {{count}} weeks"
+      },
+      "place": "Lesser known: {{place}}"
     }
   },
   "error": {

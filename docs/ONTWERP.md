@@ -36,3 +36,4 @@ We gebruiken voorbeelden voor richting. We nemen geen vormgeving, teksten of fot
 | Datum | Besluit | Reden |
 | --- | --- | --- |
 | 31-12-2026 | Ontwerp groeit mee met de stories | Zo ontwerpen we alleen wat we echt bouwen |
+| 31-12-2026 | De quiz heeft een getekend landschap dat meeverandert met je antwoorden | Speels en herkenbaar, zonder foto's of licenties. Stijl is nog voorlopig |

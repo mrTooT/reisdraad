@@ -1,0 +1,166 @@
+import type { Answers } from "./questions";
+
+const flakes = Array.from({ length: 34 }, (_, index) => ({
+  x: (index * 73) % 800,
+  rest: 60 + ((index * 137) % 560),
+  size: 2.5 + (index % 4),
+  delay: -((index * 1.7) % 9),
+  duration: 7 + (index % 5),
+}));
+
+/** Versiering: laat zien wat je hebt gekozen. De antwoorden zelf staan ook in tekst op de pagina. */
+export function Landscape({ answers, done }: { answers: Answers; done: boolean }) {
+  const { climate, pace, focus, budget, month, weeks } = answers;
+  const has = (value: boolean) => (value ? "layer is-on" : "layer");
+  const beach = focus === "beach";
+
+  return (
+    <svg
+      aria-hidden
+      className="landscape"
+      data-climate={climate ?? "none"}
+      data-done={done || undefined}
+      viewBox="0 0 800 700"
+      preserveAspectRatio="xMidYMax slice"
+    >
+      <rect className="sky" width="800" height="700" />
+      <circle className="sun" cx="570" cy="200" r="82" />
+
+      <g className={has(month !== undefined)} fill="none" stroke="#12303a" strokeWidth="4" strokeLinecap="round">
+        <g transform="translate(30 105)">
+        <g className="birds">
+          <path d="M140 150q14-16 26 0q12-16 26 0" />
+          <path d="M210 190q11-13 21 0q10-13 21 0" />
+          <path d="M120 215q10-11 18 0q9-11 18 0" />
+        </g>
+        </g>
+      </g>
+
+      <path className="ridge-back" d="M0 470L130 300l90 100 150-210 130 180 90-90 210 210v260H0z" />
+      <g className={has(climate === "snow")} fill="#fff">
+        <path d="M370 190l-58 81 26-10 20 22 22-20 24 18 18-24z" />
+        <path d="M130 300l-42 55 24-8 16 16 20-16 24 8z" />
+        <path d="M590 280l-36 36 22-2 14 14 18-14 24 4z" />
+      </g>
+
+      <path className="ridge-front" d="M0 540L160 420l130 90 170-130 150 130 90-50 100 70v170H0z" />
+      <g className={has(weeks !== undefined)}>
+        <g transform="translate(-75 125)">
+        <g className="balloon">
+          <path d="M330 150a58 58 0 0 1 116 0c0 38-34 58-44 84h-28c-10-26-44-46-44-84z" fill="#d9402b" />
+          <path d="M366 150c0-34 10-58 22-58s22 24 22 58c0 38-10 60-14 84h-16c-4-24-14-46-14-84z" fill="#f0ac1f" />
+          <path d="M376 236l4 22m20-22l-4 22" stroke="#12303a" strokeWidth="3" />
+          <rect x="376" y="256" width="24" height="18" rx="4" fill="#7a4a2b" />
+        </g>
+        </g>
+      </g>
+      <g className={has(pace === "active")}>
+        <path d="M120 640C230 600 200 540 300 520S400 440 458 384" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+        <path d="M458 384v-44l34 13-34 13" fill="#d9402b" stroke="#12303a" strokeWidth="4" strokeLinejoin="round" />
+        <g className="hiker">
+          <circle cy="-34" r="9" fill="#12303a" />
+          <path d="M0-25v18l-8 15M0-7l9 14M1-19l13 8v20" fill="none" stroke="#12303a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="-13" y="-25" width="10" height="17" rx="4" fill="#d9402b" />
+        </g>
+      </g>
+
+      <path className="ground" d="M0 600q200-50 400-10t400-20v180H0z" />
+
+      <g className={has(focus === "culture")}>
+        <g transform="translate(528 420)" fill="#d9402b">
+          <path d="M-14 0q74 22 148 0l-6 24H-8z" fill="#12303a" />
+          <path d="M8 24h104v14H8zM2 62h116v13H2z" />
+          <path d="M16 36h17v144H16zM87 36h17v144H87z" />
+        </g>
+      </g>
+      <g className={has(focus === "nature")} fill="#1f6b52">
+        {[540, 610, 690, 750].map((x, index) => (
+          <g key={x} transform={`translate(${x} ${600 - (index % 2) * 18}) scale(${1 + (index % 3) * 0.2})`}>
+            <path d="M-5 0h10v-18h-10z" fill="#7a4a2b" />
+            <path d="M0-120l34 54H18l26 42h-88l26-42h-16z" />
+          </g>
+        ))}
+      </g>
+
+      <g className={has(beach)}>
+        <path d="M0 640q100-16 200 0t200 0 200 0 200 0v110H0z" fill="#2f8fb5" />
+        <path className="wave" d="M-100 652q50-12 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#fff" strokeWidth="4" opacity=".7" />
+      </g>
+      <g className={has(beach || pace === "relaxed" || climate === "sun")}>
+        <Palm x={92} lean={-10} />
+        <Palm x={262} lean={10} />
+      </g>
+      <g className={has(pace === "relaxed")}>
+        <g className="hammock">
+          <path d="M100 525q78 92 156 0" fill="none" stroke="#12303a" strokeWidth="3" />
+          <path d="M116 540q62 74 124 0q-62 36-124 0z" fill="#f0ac1f" stroke="#12303a" strokeWidth="3" strokeLinejoin="round" />
+          <circle cx="146" cy="556" r="10" fill="#12303a" />
+        </g>
+      </g>
+
+      <g className={has(budget === "low")}>
+        <path d="M392 636l50-76 50 76z" fill="#f0ac1f" />
+        <path d="M428 636l14-46 14 46z" fill="#12303a" />
+      </g>
+      <g className={has(budget === "middle" || budget === "high")}>
+        <path d="M392 580h100v56H392z" fill="#fff" />
+        <path d="M380 584l62-46 62 46z" fill="#d9402b" />
+        <path d="M430 604h22v32h-22z" fill="#12303a" />
+        <path d="M402 596h18v16h-18zM464 596h18v16h-18z" fill="#f0ac1f" />
+      </g>
+      <g className={has(budget === "high")}>
+        <path d="M492 556h84v80h-84z" fill="#fff" />
+        <path d="M484 548h100v12H484z" fill="#d9402b" />
+        <path d="M502 572h26v20h-26zM540 572h26v20h-26zM502 604h26v20h-26zM540 604h26v20h-26z" fill="#f0ac1f" />
+      </g>
+
+      <g className={has(focus === "food")}>
+        <g transform="translate(612 535) scale(0.75)">
+          <g className="steam" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round">
+            <path d="M-30-22q-14-18 0-34t0-34" />
+            <path d="M2-22q-14-18 0-34t0-34" />
+            <path d="M34-22q-14-18 0-34t0-34" />
+          </g>
+          <path d="M40-4L96-74M54-2L112-64" stroke="#7a4a2b" strokeWidth="7" strokeLinecap="round" />
+          <ellipse rx="86" ry="17" fill="#f0ac1f" />
+          <path d="M-86 0a86 78 0 0 0 172 0q-86 34-172 0z" fill="#d9402b" />
+          <path d="M-34 72h68v13h-68z" fill="#12303a" />
+        </g>
+      </g>
+
+      <g className={has(climate === "snow")} fill="#fff">
+        <path d="M0 640q200-50 400-14t400-16v140H0z" opacity=".85" />
+        {flakes.map(({ x, rest, size, delay, duration }) => (
+          <circle
+            key={x}
+            className="flake"
+            cx={x}
+            r={size}
+            style={{
+              animationDelay: `${delay}s`,
+              animationDuration: `${duration}s`,
+              transform: `translateY(${rest}px)`,
+            }}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+function Palm({ x, lean }: { x: number; lean: number }) {
+  return (
+    <g transform={`translate(${x} 640)`}>
+      <g className="palm">
+        <path d={`M-7 0Q${lean - 6}-80 ${lean}-150l10 2Q${lean + 8}-80 9 0z`} fill="#7a4a2b" />
+        <g transform={`translate(${lean + 4} -150)`} fill="#1f8a5f">
+          <path d="M0 0q-44-46-84-6q42-16 84 6z" />
+          <path d="M0 0q44-46 84-6q-42-16-84 6z" />
+          <path d="M0 0q-54-8-66 46q24-40 66-46z" />
+          <path d="M0 0q54-8 66 46q-24-40-66-46z" />
+          <path d="M0 0q-22-58 10-78q-14 38-10 78z" />
+        </g>
+      </g>
+    </g>
+  );
+}

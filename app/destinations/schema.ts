@@ -36,6 +36,7 @@ export const monthReasons = [
   "lessRain",
   "lowWater",
   "mild",
+  "mildAndDry",
   "mildSummer",
   "rainySeason",
   "snow",
