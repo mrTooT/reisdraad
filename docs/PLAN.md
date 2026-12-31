@@ -4,22 +4,38 @@
 
 Nederlanders die drie weken of langer op reis gaan en nu blogs, hotelsites, kaarten en een spreadsheet naast elkaar open hebben.
 
-## Wat ons anders maakt dan Wanderlog
+## Belofte
 
-1. **Gemaakt voor lange reizen.** Reistijd, tempo, rustdagen en seizoen tellen mee in de route.
-2. **Tips met bron.** Je ziet uit welke blog een idee komt en kunt doorklikken.
-3. **Vandaag.** Onderweg een scherm: waar moet je heen, wat kun je doen, waar slaap je. Ook zonder internet.
+**Van "we willen lang weg" naar een keuze waar je achter staat.** Reisdraad laat zien welke bestemming past bij jouw maand, tijd en budget, wat er tegen pleit en waar dat op gebaseerd is.
 
-Dit zijn aannames. Toets ze bij vijf mensen die net een lange reis hebben gemaakt of er een plannen.
+De belangrijkste concurrent in Nederland is Polarsteps, niet Wanderlog. Zie [het onderzoek](ONDERZOEK.md).
 
-## Versies
+## Wat ons anders maakt
 
-| Versie | Wat je ermee kunt | Stories |
+1. **Hulp bij kiezen.** Eerlijke vergelijking, met nadelen. Geen eindeloze feed.
+2. **Feiten met bron en datum.** AI legt uit, maar verzint geen feiten.
+3. **Gemaakt voor lange reizen.** Reistijd, tempo, rustdagen en seizoen tellen mee.
+
+## Fases
+
+Een reis is een geheel. Je kunt altijd terug, bijvoorbeeld van plannen naar kiezen, zonder iets kwijt te raken.
+
+| Fase | Resultaat voor de reiziger | Status |
 | --- | --- | --- |
-| 0.1 Plannen | Wensen invullen, bestemming kiezen, route per dag maken en schuiven | 01 t/m 06 |
-| 0.2 Onderweg | Inloggen, reis bewaren, Vandaag-scherm, offline | 07 t/m 09 |
-| 0.3 Bronnen en slapen | Tips uit blogs, links naar hotels | 10, 11 |
-| Later | Live beschikbaarheid, boeken in de app, samen plannen, Wayloom | nog uit te werken |
+| 1. Inspiratie | Een gekozen bestemming, met reden | Stories klaar |
+| 2. Plannen | Een route per dag die je kunt verschuiven, met boeklinks | Eerste opzet in `stories/later` |
+| 3. Onderweg | Vandaag: waarheen, wat doen, waar slapen, ook offline | Eerste opzet in `stories/later` |
+
+### Inspiratie in stappen
+
+- **1a, testbaar zonder AI:** Inspiratie 01 t/m 06. Laat dit aan vijf mensen zien.
+- **1b, afmaken:** Inspiratie 07 t/m 10. Pas bouwen als mensen met 1a tot een keuze komen.
+
+### Bewust niet in Inspiratie
+
+- Boeklinks. Wie nog kiest, boekt niet, en Booking.com betaalt alleen bij een boeking in dezelfde sessie.
+- Een feed met foto's en video's. Dat wint Instagram.
+- Een account. Eerst waarde, dan pas inloggen.
 
 ## Keuzes
 
@@ -30,7 +46,9 @@ Dit zijn aannames. Toets ze bij vijf mensen die net een lange reis hebben gemaak
 | Merk | Per taal ingesteld in `app/i18n/config.ts` | Een codebase voor Reisdraad en Wayloom |
 | Database en inloggen | Neon Postgres en Neon Auth | Al gekoppeld, regio Frankfurt mogelijk |
 | Hosting | Railway | Deploy na een merge naar `main` |
-| Hotels | Eerst doorlinken met de datums ingevuld | Live boeken vraagt een contract met een partner |
+| Bestemmingsdata | Zelf samengesteld, met bron en controledatum | AI uit het geheugen is te vaak fout |
+| Verdienen | Eenmalige reispas testen, affiliate erbij | Affiliate alleen levert per reis weinig op |
+| Hotels | In Plannen, doorlinken per stop met datums ingevuld | Live boeken vraagt een contract met een partner |
 
 ## Van Reisdraad naar Wayloom
 

@@ -6,7 +6,7 @@ const stops = [
   { key: "sleep", color: "bg-thread-blue" },
 ] as const;
 
-/** Statisch voorbeeld. Wordt in story 08 vervangen door het echte Vandaag-scherm. */
+/** Statisch voorbeeld. Wordt in de fase Onderweg vervangen door het echte Vandaag-scherm. */
 export function ExampleDay() {
   const { t } = useTranslation();
 

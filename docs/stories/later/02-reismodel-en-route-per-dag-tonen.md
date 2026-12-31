@@ -13,7 +13,7 @@ Als reiziger wil ik mijn route per dag zien, zodat ik snap hoe de reis loopt.
 
 ## Afhankelijk van
 
-Story 01
+Inspiratie 09
 
 ## Opmerkingen
 
