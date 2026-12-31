@@ -13,6 +13,7 @@ Reisapp voor lange reizen. Eerst Nederland (Reisdraad), later internationaal (Wa
 
 - Geen zichtbare tekst in componenten, ook geen `aria-label`, titel of foutmelding. Alles via `t()`.
 - Elke nieuwe sleutel komt in **alle** bestanden in `app/i18n/locales`. De tests controleren dit.
+- Uitzondering: teksten van bestemmingen staan per taal in `app/destinations/data`. Zie `docs/BESTEMMINGEN.md`.
 - Schrijf hele zinnen met variabelen. Plak geen vertaalde stukken aan elkaar. Gebruik `_one` en `_other` voor meervoud.
 - Datums en prijzen via `app/i18n/format.ts`.
 - De merknaam is `{{brand}}`, nooit "Reisdraad" of "Wayloom" in een tekst.

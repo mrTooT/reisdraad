@@ -3,7 +3,9 @@
     "title": "{{brand}} | Plan je lange reis",
     "description": "Kies een bestemming, maak je route per dag en heb onderweg alles bij de hand."
   },
-  "nav": { "skip": "Naar de inhoud" },
+  "nav": {
+    "skip": "Naar de inhoud"
+  },
   "home": {
     "title": "Weken weg, zonder dertig tabbladen open",
     "intro": "{{brand}} helpt je een bestemming te kiezen, maakt een route die je zelf kunt verschuiven en laat onderweg zien wat er vandaag op het programma staat.",
@@ -21,6 +23,47 @@
     "travel": "Trein naar Ninh Binh, ongeveer 2,5 uur",
     "do": "Aan het eind van de middag de trappen op bij Hang Mua",
     "sleep": "Homestay in Tam Coc, 3 nachten"
+  },
+  "destination": {
+    "rating": {
+      "good": "Goed",
+      "mixed": "Kan",
+      "poor": "Liever niet"
+    },
+    "monthReason": {
+      "afternoonShowers": "Buien in de middag",
+      "autumnColours": "Herfstkleuren en zacht weer",
+      "beachWeather": "Zonnig en warm",
+      "blossom": "Bloesem en zacht weer",
+      "changeable": "Wisselvallig",
+      "coldAndMisty": "Koud en mistig in de bergen",
+      "coldAndSunny": "Koud, droog en zonnig",
+      "coolAndDry": "Koel en droog",
+      "coolForBeach": "Zacht, maar fris voor het strand",
+      "drySeason": "Droge tijd",
+      "floodRisk": "Veel regen en kans op overstroming",
+      "heavyRain": "Veel regen",
+      "highWater": "Meer regen, hoog water voor boottochten",
+      "hotAndHumid": "Heet en benauwd",
+      "lessRain": "Minder regen",
+      "lowWater": "Laag water, goed om te wandelen",
+      "mild": "Aangenaam weer",
+      "mildSummer": "Milde zomer",
+      "rainySeason": "Regentijd",
+      "snow": "Sneeuw en kou",
+      "typhoons": "Kans op tyfoons"
+    },
+    "interest": {
+      "art": "Kunst",
+      "beach": "Strand",
+      "cities": "Steden",
+      "culture": "Cultuur",
+      "food": "Eten",
+      "hiking": "Wandelen",
+      "nature": "Natuur",
+      "wildlife": "Dieren in het wild",
+      "winterSports": "Wintersport"
+    }
   },
   "error": {
     "notFound": "Deze pagina bestaat niet",
