@@ -3,7 +3,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-gh label create ready-for-claude --color 2374a8 --description "Claude mag deze story oppakken" --force
 gh label create needs-input --color f0ac1f --description "Claude heeft een antwoord nodig" --force
 gh label create ontwerp --color d9402b --description "Ontwerp, samen uitwerken" --force
 
