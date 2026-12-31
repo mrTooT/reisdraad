@@ -6,6 +6,7 @@ Als reiziger wil ik mijn route per dag zien, zodat ik snap hoe de reis loopt.
 
 - [ ] Types voor reis, stop, dag en activiteit staan in `app/trips/model.ts`
 - [ ] `/nl/voorbeeld` toont een vaste voorbeeldreis van 28 dagen
+- [ ] Een korte reis van 14 dagen in Europa past in hetzelfde model
 - [ ] Datums volgen uit startdatum en aantal nachten en staan niet dubbel opgeslagen
 - [ ] Op mobiel is het een lijst, op een breed scherm staan stops en dagen naast elkaar
 - [ ] Alle teksten staan in alle taalbestanden
@@ -13,7 +14,7 @@ Als reiziger wil ik mijn route per dag zien, zodat ik snap hoe de reis loopt.
 
 ## Afhankelijk van
 
-Inspiratie 09
+Inspiratie 06
 
 ## Opmerkingen
 

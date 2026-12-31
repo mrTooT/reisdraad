@@ -17,4 +17,4 @@ Story 05
 
 ## Opmerkingen
 
-Werk eerst een voorstel uit voor zoekdienst, kosten en voorwaarden, en leg dat voor.
+Dit is de automatische versie van Inspiratie 11. Werk eerst een voorstel uit voor zoekdienst, kosten en voorwaarden, en leg dat voor.
