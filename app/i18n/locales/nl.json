@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "{{brand}} | Plan je lange reis",
+    "description": "Kies een bestemming, maak je route per dag en heb onderweg alles bij de hand."
+  },
+  "nav": { "skip": "Naar de inhoud" },
+  "home": {
+    "title": "Weken weg, zonder dertig tabbladen open",
+    "intro": "{{brand}} helpt je een bestemming te kiezen, maakt een route die je zelf kunt verschuiven en laat onderweg zien wat er vandaag op het programma staat.",
+    "status": "We zijn nog aan het bouwen. Hieronder zie je een voorbeeld van een reisdag."
+  },
+  "today": {
+    "label": "Voorbeeld van een reisdag",
+    "day": "Dag {{current}} van {{total}}",
+    "travel": "Reizen",
+    "do": "Doen",
+    "sleep": "Slapen"
+  },
+  "example": {
+    "place": "Van Hanoi naar Ninh Binh",
+    "travel": "Trein naar Ninh Binh, ongeveer 2,5 uur",
+    "do": "Aan het eind van de middag de trappen op bij Hang Mua",
+    "sleep": "Homestay in Tam Coc, 3 nachten"
+  },
+  "error": {
+    "notFound": "Deze pagina bestaat niet",
+    "generic": "Er ging iets mis",
+    "home": "Naar de startpagina"
+  }
+}

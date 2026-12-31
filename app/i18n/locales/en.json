@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "{{brand}} | Plan your long trip",
+    "description": "Pick a destination, shape your route day by day and keep everything at hand on the road."
+  },
+  "nav": { "skip": "Skip to content" },
+  "home": {
+    "title": "Weeks away, without thirty open tabs",
+    "intro": "{{brand}} helps you pick a destination, builds a route you can rearrange and shows you what today holds while you travel.",
+    "status": "We are still building. Below is an example of a day on the road."
+  },
+  "today": {
+    "label": "Example of a travel day",
+    "day": "Day {{current}} of {{total}}",
+    "travel": "Travel",
+    "do": "Do",
+    "sleep": "Sleep"
+  },
+  "example": {
+    "place": "From Hanoi to Ninh Binh",
+    "travel": "Train to Ninh Binh, about 2.5 hours",
+    "do": "Climb the steps at Hang Mua in the late afternoon",
+    "sleep": "Homestay in Tam Coc, 3 nights"
+  },
+  "error": {
+    "notFound": "This page does not exist",
+    "generic": "Something went wrong",
+    "home": "Go to the homepage"
+  }
+}

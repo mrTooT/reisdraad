@@ -1,0 +1,23 @@
+import { locales, type Locale } from "./config";
+
+/** Datum zonder tijd ("2027-05-14"). UTC voorkomt dat de dag verspringt per tijdzone. */
+export function formatDay(isoDate: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locales[locale].intl, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+export function formatPrice(
+  amount: number,
+  locale: Locale,
+  currency: string = locales[locale].currency,
+): string {
+  return new Intl.NumberFormat(locales[locale].intl, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
