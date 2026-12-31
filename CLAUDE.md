@@ -1,6 +1,6 @@
 # Afspraken voor Claude
 
-Reisapp voor lange reizen. Eerst Nederland (Reisdraad), later internationaal (Wayloom). Lees `docs/PLAN.md` voor de keuzes.
+Reisapp voor lange reizen. Eerst Nederland (Reisdraad), later internationaal (Wayloom). Lees `docs/PLAN.md` voor de keuzes. Het hoofddoel is de lange, avontuurlijke reis. Een reis van twee weken in Europa moet ook werken.
 
 ## Techniek
 
@@ -21,8 +21,9 @@ Reisapp voor lange reizen. Eerst Nederland (Reisdraad), later internationaal (Wa
 
 ## Ontwerp
 
+- Lees `docs/ONTWERP.md`. Zet een nieuwe afspraak daar in het besluitenlog.
 - Mobiel eerst. Alles werkt vanaf 360 px breed, met toetsenbord en schermlezer.
-- De "draad" verbindt wat bij elkaar hoort op een dag. Gebruik hem alleen daarvoor.
+- De "draad" verbindt wat bij elkaar hoort op een dag. Gebruik hem alleen daarvoor, tot `docs/ONTWERP.md` anders zegt.
 - Schrijf in de je-vorm, kort en concreet.
 
 ## Inhoud en bronnen

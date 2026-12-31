@@ -6,7 +6,7 @@ Als reiziger wil ik een eerste route krijgen, zodat ik niet met een leeg schema 
 
 - [ ] Het resultaat past in het reismodel uit story 02
 - [ ] Het aantal nachten telt op tot de gekozen reisduur
-- [ ] Er zit minstens een rustdag per 7 dagen in
+- [ ] Het tempo past bij de reisduur, met rustdagen bij reizen vanaf drie weken
 - [ ] Reistijden staan erbij als schatting
 - [ ] De reiziger kan de route meteen verschuiven
 - [ ] Alle teksten staan in alle taalbestanden
@@ -14,7 +14,7 @@ Als reiziger wil ik een eerste route krijgen, zodat ik niet met een leeg schema 
 
 ## Afhankelijk van
 
-Story 02 en Inspiratie 09
+Story 02 en Inspiratie 06
 
 ## Opmerkingen
 
