@@ -3,7 +3,9 @@
     "title": "{{brand}} | Plan your long trip",
     "description": "Pick a destination, shape your route day by day and keep everything at hand on the road."
   },
-  "nav": { "skip": "Skip to content" },
+  "nav": {
+    "skip": "Skip to content"
+  },
   "home": {
     "title": "Weeks away, without thirty open tabs",
     "intro": "{{brand}} helps you pick a destination, builds a route you can rearrange and shows you what today holds while you travel.",
@@ -21,6 +23,47 @@
     "travel": "Train to Ninh Binh, about 2.5 hours",
     "do": "Climb the steps at Hang Mua in the late afternoon",
     "sleep": "Homestay in Tam Coc, 3 nights"
+  },
+  "destination": {
+    "rating": {
+      "good": "Good",
+      "mixed": "Possible",
+      "poor": "Better not"
+    },
+    "monthReason": {
+      "afternoonShowers": "Afternoon showers",
+      "autumnColours": "Autumn colours and mild weather",
+      "beachWeather": "Sunny and warm",
+      "blossom": "Blossom and mild weather",
+      "changeable": "Changeable",
+      "coldAndMisty": "Cold and misty in the mountains",
+      "coldAndSunny": "Cold, dry and sunny",
+      "coolAndDry": "Cool and dry",
+      "coolForBeach": "Mild, but cool for the beach",
+      "drySeason": "Dry season",
+      "floodRisk": "Heavy rain and risk of flooding",
+      "heavyRain": "Heavy rain",
+      "highWater": "More rain, high water for boat trips",
+      "hotAndHumid": "Hot and humid",
+      "lessRain": "Less rain",
+      "lowWater": "Low water, good for hiking",
+      "mild": "Pleasant weather",
+      "mildSummer": "Mild summer",
+      "rainySeason": "Rainy season",
+      "snow": "Snow and cold",
+      "typhoons": "Risk of typhoons"
+    },
+    "interest": {
+      "art": "Art",
+      "beach": "Beach",
+      "cities": "Cities",
+      "culture": "Culture",
+      "food": "Food",
+      "hiking": "Hiking",
+      "nature": "Nature",
+      "wildlife": "Wildlife",
+      "winterSports": "Winter sports"
+    }
   },
   "error": {
     "notFound": "This page does not exist",
