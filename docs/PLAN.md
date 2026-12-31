@@ -2,7 +2,13 @@
 
 ## Voor wie
 
-Nederlanders die drie weken of langer op reis gaan en nu blogs, hotelsites, kaarten en een spreadsheet naast elkaar open hebben.
+**Hoofddoelgroep:** de zelfstandige, avontuurlijke reiziger die drie weken of langer weggaat. Zoekt plekken buiten de standaardroute en geeft liever iets meer uit aan een bijzondere overnachting of ervaring. Leest sites als Reisjunk.
+
+**Moet ook werken:** een reis van twee weken, bijvoorbeeld in Europa. Je vult dan zelf je bestemming in en gaat direct plannen. We maken hier in het begin geen eigen suggesties voor.
+
+Bij twijfel kiezen we wat het beste is voor de lange reis.
+
+**Eerste bestemmingen:** Japan, Colombia en Vietnam.
 
 ## Belofte
 
@@ -14,7 +20,8 @@ De belangrijkste concurrent in Nederland is Polarsteps, niet Wanderlog. Zie [het
 
 1. **Hulp bij kiezen.** Eerlijke vergelijking, met nadelen. Geen eindeloze feed.
 2. **Feiten met bron en datum.** AI legt uit, maar verzint geen feiten.
-3. **Gemaakt voor lange reizen.** Reistijd, tempo, rustdagen en seizoen tellen mee.
+3. **Met smaak.** Minder bekende plekken en goede reisblogs, met de bron erbij.
+4. **Gemaakt voor lange reizen.** Reistijd, tempo, rustdagen en seizoen tellen mee.
 
 ## Fases
 
@@ -28,8 +35,10 @@ Een reis is een geheel. Je kunt altijd terug, bijvoorbeeld van plannen naar kiez
 
 ### Inspiratie in stappen
 
-- **1a, testbaar zonder AI:** Inspiratie 01 t/m 06. Laat dit aan vijf mensen zien.
-- **1b, afmaken:** Inspiratie 07 t/m 10. Pas bouwen als mensen met 1a tot een keuze komen.
+- **1a, testbaar zonder AI:** Inspiratie 01 t/m 06, reisadvies (07) en leestips (11). Laat dit aan vijf mensen zien.
+- **1b, afmaken:** Inspiratie 08 t/m 10. Pas bouwen als mensen met 1a tot een keuze komen.
+
+Het ontwerp loopt mee in [ONTWERP.md](ONTWERP.md). Kies de richting voor Inspiratie 02.
 
 ### Bewust niet in Inspiratie
 
