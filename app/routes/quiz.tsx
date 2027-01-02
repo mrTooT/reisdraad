@@ -19,9 +19,9 @@ import { findMatches } from "~/quiz/score";
 import "~/quiz/quiz.css";
 import type { Route } from "./+types/quiz";
 
-export function loader({ params, request }: Route.LoaderArgs) {
+export function loader({ params, url }: Route.LoaderArgs) {
   const locale = isLocale(params.locale) ? params.locale : defaultLocale;
-  const { searchParams } = new URL(request.url);
+  const { searchParams } = url;
   const answers = readAnswers(searchParams);
   const step = currentStep(answers);
   const results =

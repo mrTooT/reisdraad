@@ -11,10 +11,10 @@ import { createI18n } from "~/i18n/create-i18n";
 import { formatList, formatMonth, formatMonthInitial } from "~/i18n/format";
 import type { Route } from "./+types/destination";
 
-export function loader({ params, request }: Route.LoaderArgs) {
+export function loader({ params, url }: Route.LoaderArgs) {
   const { locale, slug } = params;
   const destination =
-    isLocale(locale) && new URL(request.url).pathname.split("/")[2] === destinationSegment[locale]
+    isLocale(locale) && url.pathname.split("/")[2] === destinationSegment[locale]
       ? findDestination(slug, locale)
       : undefined;
   if (!isLocale(locale) || !destination) throw data(null, { status: 404 });
@@ -23,7 +23,7 @@ export function loader({ params, request }: Route.LoaderArgs) {
     destination,
     locale,
     i18n,
-    new URL(request.url).searchParams.get("place"),
+    url.searchParams.get("place"),
   );
   return {
     locale,

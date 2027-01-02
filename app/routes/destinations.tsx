@@ -8,10 +8,10 @@ import { isLocale, localeFromPath } from "~/i18n/config";
 import { createI18n } from "~/i18n/create-i18n";
 import type { Route } from "./+types/destinations";
 
-export function loader({ params, request }: Route.LoaderArgs) {
+export function loader({ params, url }: Route.LoaderArgs) {
   const { locale } = params;
   // /nl/destinations bestaat niet: elke taal heeft een eigen adres.
-  if (!isLocale(locale) || new URL(request.url).pathname.split("/")[2] !== destinationSegment[locale]) {
+  if (!isLocale(locale) || url.pathname.split("/")[2] !== destinationSegment[locale]) {
     throw data(null, { status: 404 });
   }
   const i18n = createI18n(locale);
