@@ -2,6 +2,8 @@ import type { Ref } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { WhyUs } from "./why-us";
+import { SaveButton } from "~/components/save-button";
+import { placeKey } from "~/saved/list";
 import { Scene } from "~/components/scene";
 import { destinationsPath } from "~/destinations/paths";
 import type { Locale } from "~/i18n/config";
@@ -34,6 +36,7 @@ export function toResult({ destination, ...match }: Match, locale: Locale) {
     strong: match.strong,
     weak: match.weak,
     place: {
+      key: placeKey(destination.id, place.id),
       name: place.name[locale],
       why: place.why[locale],
       // Zo staat deze plek op de landenpagina vooraan en is de speld groter.
@@ -117,6 +120,7 @@ export function Results({ results, ref }: { results: Result[]; ref: Ref<HTMLHead
                 <Link to={result.place.path} className="button button-light mt-3 w-full">
                   {t("quiz.result.placeCta", { place: result.place.name })}
                 </Link>
+                <SaveButton place={result.place.key} name={result.place.name} className="mt-2" />
               </section>
               <Link to={result.path} className="button mt-5 w-full">
                 {t("quiz.result.more", { name: result.name })}

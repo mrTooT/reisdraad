@@ -5,7 +5,10 @@
   },
   "nav": {
     "skip": "Naar de inhoud",
-    "destinations": "Bestemmingen"
+    "destinations": "Bestemmingen",
+    "saved_zero": "Bewaarde plekken, nog leeg",
+    "saved_one": "{{count}} bewaarde plek",
+    "saved_other": "{{count}} bewaarde plekken"
   },
   "home": {
     "title": "Weken weg, zonder dertig tabbladen open",
@@ -208,5 +211,14 @@
     "notFound": "Deze pagina bestaat niet",
     "generic": "Er ging iets mis",
     "home": "Naar de startpagina"
+  },
+  "saved": {
+    "title": "Jouw bewaarde plekken",
+    "metaTitle": "Bewaarde plekken | {{brand}}",
+    "intro": "Ze staan op dit apparaat, zonder account. Wis je je cookies, dan zijn ze weg.",
+    "empty": "Je hebt nog niets bewaard. Doe de zes vragen en tik op het hartje bij een tip die je leuk vindt.",
+    "save": "Bewaar",
+    "done": "Bewaard",
+    "button": "Bewaar {{place}}"
   }
 }

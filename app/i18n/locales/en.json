@@ -5,7 +5,10 @@
   },
   "nav": {
     "skip": "Skip to content",
-    "destinations": "Destinations"
+    "destinations": "Destinations",
+    "saved_zero": "Saved places, still empty",
+    "saved_one": "{{count}} saved place",
+    "saved_other": "{{count}} saved places"
   },
   "home": {
     "title": "Weeks away, without thirty open tabs",
@@ -208,5 +211,14 @@
     "notFound": "This page does not exist",
     "generic": "Something went wrong",
     "home": "Go to the homepage"
+  },
+  "saved": {
+    "title": "Your saved places",
+    "metaTitle": "Saved places | {{brand}}",
+    "intro": "They are kept on this device, without an account. Clearing your cookies removes them.",
+    "empty": "You haven't saved anything yet. Answer the six questions and tap the heart on a tip you like.",
+    "save": "Save",
+    "done": "Saved",
+    "button": "Save {{place}}"
   }
 }

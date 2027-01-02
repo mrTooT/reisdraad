@@ -72,6 +72,11 @@ body {
       color: var(--color-surface);
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-saved svg {
+      animation: pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+  }
   /* De verrassingstip: een stukje kaart met een speld. */
   .tip {
     position: relative;
@@ -100,6 +105,12 @@ body {
     border: 2px solid var(--color-ink);
     border-radius: 0.25rem;
     font-weight: 600;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.5);
   }
 }
 

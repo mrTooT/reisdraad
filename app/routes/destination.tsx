@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { data, Link } from "react-router";
 import { CountryMap } from "~/components/country-map";
+import { SaveButton } from "~/components/save-button";
 import { Scene } from "~/components/scene";
 import { findDestination } from "~/destinations/index.server";
 import { destinationSegment, destinationsPath } from "~/destinations/paths";
@@ -127,6 +128,7 @@ export default function DestinationPage({ loaderData }: Route.ComponentProps) {
                   {"\u00a0"}
                   <SourceLinks ids={place.sources} />
                 </p>
+                <SaveButton place={place.key} name={place.name} className="mt-3" />
               </li>
             ))}
           </ul>

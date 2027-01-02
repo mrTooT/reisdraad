@@ -1,6 +1,7 @@
 import type { i18n } from "i18next";
 import type { Locale } from "~/i18n/config";
 import { formatDate, formatList, formatMonth, formatPrice } from "~/i18n/format";
+import { placeKey } from "~/saved/list";
 import { maps } from "./maps";
 import { bestMonths, monthRanges } from "./months";
 import type { Destination } from "./schema";
@@ -62,6 +63,7 @@ export function toDetail(
       .sort((a, b) => Number(b.id === highlight) - Number(a.id === highlight))
       .map((place) => ({
         id: place.id,
+        key: placeKey(destination.id, place.id),
         highlighted: place.id === highlight,
         name: place.name[locale],
         why: place.why[locale],
