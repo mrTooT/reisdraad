@@ -1,0 +1,41 @@
+/* Alles schaalt mee met de kaart: --unit is een vierhonderdste van de breedte. */
+.map {
+  position: relative;
+  container-type: inline-size;
+}
+.image {
+  width: 100%;
+  height: auto;
+}
+.pin {
+  --unit: 0.25cqw;
+  --size: 18.5;
+  position: absolute;
+  width: calc(var(--size) * var(--unit));
+  height: calc(var(--size) * var(--unit));
+  border: max(2px, 2.5 * var(--unit)) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-coral);
+  translate: -50% -50%;
+}
+.pin[data-highlighted] {
+  --size: 26.5;
+  background: var(--color-sun);
+}
+.name {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 7 * var(--unit));
+  translate: 0 -50%;
+  font-family: var(--font-display);
+  font-size: calc(22 * var(--unit));
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: calc(5 * var(--unit)) #fff3d6;
+  paint-order: stroke fill;
+}
+.pin[data-side="left"] .name {
+  right: calc(100% + 7 * var(--unit));
+  left: auto;
+}

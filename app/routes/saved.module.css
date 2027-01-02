@@ -1,0 +1,76 @@
+.page {
+  padding-block: 1rem 4rem;
+}
+.title {
+  font-size: 3rem;
+  line-height: 1;
+}
+.intro {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.556;
+}
+.cta {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.country {
+  margin-top: 2.5rem;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+.name {
+  font-size: 2.25rem;
+  line-height: 1.11;
+}
+.content {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+.map {
+  overflow: hidden;
+}
+.places {
+  display: grid;
+  gap: 1rem;
+}
+.place {
+  padding: 1rem;
+}
+.placeName {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+.why {
+  margin-top: 0.5rem;
+}
+.save {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .title {
+    font-size: 4.5rem;
+  }
+  .name {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .cta {
+    width: auto;
+  }
+}
+@media (min-width: 64rem) {
+  .content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

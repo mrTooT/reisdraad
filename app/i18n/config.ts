@@ -1,3 +1,5 @@
+import type { Locale } from "./config.types";
+
 /**
  * Eén product, per markt een eigen merk.
  * Een nieuwe markt = een regel hier + een bestand in ./locales.
@@ -6,8 +8,6 @@ export const locales = {
   nl: { brand: "Reisdraad", intl: "nl-NL", currency: "EUR", live: true },
   en: { brand: "Wayloom", intl: "en-GB", currency: "EUR", live: false },
 } as const;
-
-export type Locale = keyof typeof locales;
 
 export const defaultLocale: Locale = "nl";
 

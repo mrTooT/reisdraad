@@ -1,0 +1,22 @@
+/* Kleuren uit de ochtendmist, lijnen en letters van een wandelkaart. Zie docs/ONTWERP.md. */
+:root {
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  --color-paper: #ffdfc0;
+  --color-surface: #fffaf2;
+  --color-ink: #12303a;
+  --color-muted: #3d5962;
+  --color-sun: #ffc370;
+  --color-coral: #e2603f;
+  --color-rust: #b23a1d;
+  --color-mist: #8fb9c3;
+  --color-deep: #21414a;
+
+  --line: 2.5px solid var(--color-ink);
+  --radius: 0.5rem;
+  /* Kleinste maat waar je goed op kunt tikken. */
+  --tap: 2.75rem;
+}
+
+/* Breedtes waarop de indeling verandert: 40rem (tablet) en 64rem (groot scherm). */

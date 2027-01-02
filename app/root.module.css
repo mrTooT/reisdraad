@@ -1,0 +1,13 @@
+/* Foutpagina */
+.error {
+  padding-block: 5rem;
+}
+.title {
+  font-size: 3rem;
+  line-height: 1;
+}
+.home {
+  display: inline-block;
+  margin-top: 1.5rem;
+  text-decoration: underline;
+}

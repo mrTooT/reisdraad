@@ -35,7 +35,7 @@ Een reis is een geheel. Je kunt altijd terug, bijvoorbeeld van plannen naar kiez
 
 ### Inspiratie in stappen
 
-- **1a, testbaar zonder AI:** Inspiratie 01 t/m 06, reisadvies (07) en leestips (11). Laat dit aan vijf mensen zien.
+- **1a, testbaar zonder AI:** Inspiratie 01 t/m 06, reisadvies (07), leestips (11), zelf zoeken (12) en meer bestemmingen (13). Laat dit aan vijf mensen zien.
 - **1b, afmaken:** Inspiratie 08 t/m 10. Pas bouwen als mensen met 1a tot een keuze komen.
 
 Het ontwerp loopt mee in [ONTWERP.md](ONTWERP.md). Kies de richting voor Inspiratie 02.
