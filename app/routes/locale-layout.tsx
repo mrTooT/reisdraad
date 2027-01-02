@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { I18nextProvider } from "react-i18next";
-import { data, Outlet } from "react-router";
+import { data, Link, Outlet } from "react-router";
 import { isAvailable, isLocale, locales } from "~/i18n/config";
+import { destinationsPath } from "~/destinations/paths";
 import { createI18n } from "~/i18n/create-i18n";
 import type { Route } from "./+types/locale-layout";
 
@@ -22,10 +23,18 @@ export default function LocaleLayout({ loaderData }: Route.ComponentProps) {
       <a className="skip-link" href="#main">
         {i18n.t("nav.skip")}
       </a>
-      <header className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
-        <a href={`/${locale}`} className="text-xl font-bold tracking-tight">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2 sm:px-8">
+        <Link to={`/${locale}`} className="display inline-flex min-h-11 items-center text-3xl">
           {locales[locale].brand}
-        </a>
+        </Link>
+        <nav>
+          <Link
+            to={destinationsPath(locale)}
+            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+          >
+            {i18n.t("nav.destinations")}
+          </Link>
+        </nav>
       </header>
       <main id="main">
         <Outlet />

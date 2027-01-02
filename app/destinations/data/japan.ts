@@ -4,6 +4,14 @@ export const japan: Destination = {
   id: "japan",
   slug: { nl: "japan", en: "japan" },
   name: { nl: "Japan", en: "Japan" },
+  summary: {
+    nl: "Eten, cultuur en natuur, van sneeuw in het noorden tot strand in het zuiden.",
+    en: "Food, culture and nature, from snow in the north to beaches in the south.",
+  },
+  notFor: {
+    nl: "Sla Japan over als je vooral goedkoop wilt reizen.",
+    en: "Skip Japan if travelling cheaply matters most.",
+  },
   countries: ["JP"],
   dailyBudget: {
     currency: "USD",

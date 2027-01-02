@@ -66,6 +66,10 @@ export const destinationSchema = z
     id: code,
     slug: z.record(z.enum(localeCodes), code),
     name: text,
+    /** Omschrijving in een zin, ook voor zoekmachines. */
+    summary: text,
+    /** Voor wie dit niets is. Moet volgen uit de nadelen hieronder, met hun bronnen. */
+    notFor: text,
     countries: z.array(z.string().regex(/^[A-Z]{2}$/)).min(1),
     dailyBudget: z.object({
       currency: z.string().regex(/^[A-Z]{3}$/),

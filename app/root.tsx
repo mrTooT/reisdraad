@@ -44,7 +44,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <h1 className="text-4xl font-bold tracking-tight">
+      <h1 className="display text-5xl">
         {t(notFound ? "error.notFound" : "error.generic")}
       </h1>
       <a className="mt-6 inline-block underline" href="/">

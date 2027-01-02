@@ -1,26 +1,33 @@
 .quiz {
   display: grid;
-  grid-template-rows: 34svh auto;
+  grid-template-rows: 36svh auto;
+}
+.quiz[data-results] {
+  grid-template-rows: 24svh auto;
 }
 .landscape {
   width: 100%;
   height: 100%;
   display: block;
+  border-block: 2.5px solid var(--color-ink);
 }
 .quiz-panel {
-  padding: 2rem 1.25rem 3rem;
+  padding: 1.5rem 1.25rem 3rem;
 }
 @media (min-width: 64rem) {
-  .quiz {
+  .quiz,
+  .quiz[data-results] {
     grid-template: auto / minmax(0, 1fr) minmax(0, 1fr);
     min-height: calc(100svh - 5rem);
   }
-  .landscape {
+  .quiz .landscape {
     order: 1;
     position: sticky;
     top: 0;
     height: calc(100svh - 5rem);
-    border-top-left-radius: 2.5rem;
+    border-width: 2.5px 0 0 2.5px;
+    border-style: solid;
+    border-color: var(--color-ink);
   }
   .quiz-panel {
     align-self: center;
@@ -34,90 +41,141 @@
 .quiz-option {
   width: 100%;
   min-height: 3.5rem;
-  padding: 0.875rem 1.25rem;
-  border-radius: 1rem;
+  padding: 0.75rem 1.125rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 0.5rem;
   background: var(--color-surface);
   color: var(--color-ink);
-  font-weight: 650;
+  font-weight: 600;
   font-size: 1.125rem;
   text-align: left;
   cursor: pointer;
-  transition:
-    background-color 150ms,
-    color 150ms;
+  transition: background-color 150ms;
 }
 .quiz-option:hover {
+  background: var(--color-sun);
+}
+.quiz-option:active {
   background: var(--color-ink);
   color: var(--color-surface);
 }
-.quiz-option:active {
-  transform: scale(0.98);
+
+/* De route door de quiz: een stip per vraag, een vlag aan het eind. */
+.trail {
+  display: flex;
+  align-items: center;
+  max-width: 22rem;
+}
+.trail li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.trail li::before {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.trail li::after {
+  content: "";
+  flex: 1;
+  margin: 0 0.25rem;
+  border-top: 4px dotted var(--color-ink);
+  opacity: 0.3;
+}
+.trail li:last-child {
+  flex: none;
+}
+.trail li:last-child::after {
+  content: none;
+}
+.trail li[data-state="done"]::before {
+  background: var(--color-coral);
+}
+.trail li[data-state="done"]::after {
+  border-color: var(--color-coral);
+  opacity: 1;
+}
+.trail li[data-state="now"]::before {
+  width: 1.375rem;
+  height: 1.375rem;
+  background: var(--color-sun);
 }
 
 /* Landschap: elke laag staat klaar en verschijnt bij het juiste antwoord. */
 .sky {
-  fill: #c4dce3;
-  transition: fill 900ms;
+  opacity: 0;
+  transition: opacity 900ms;
+}
+.sky-none,
+[data-climate="snow"] .sky-snow,
+[data-climate="mild"] .sky-mild {
+  opacity: 1;
 }
 .sun {
-  fill: #fff3cf;
-  transform: translateY(170px);
-  transition:
-    transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    fill 900ms;
-}
-.ridge-back {
-  fill: #7fa3ae;
-  transition: fill 900ms;
-}
-.ridge-front {
-  fill: #4d7a80;
-  transition: fill 900ms;
-}
-.ground {
-  fill: #2f5f5b;
-  transition: fill 900ms;
-}
-[data-climate="sun"] .sky {
-  fill: #ffd694;
+  transform: translateY(110px);
+  transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 [data-climate="sun"] .sun {
-  fill: #f0762b;
   transform: none;
 }
-[data-climate="sun"] .ridge-back {
-  fill: #e39a6b;
-}
-[data-climate="sun"] .ridge-front {
-  fill: #b9654c;
-}
-[data-climate="sun"] .ground {
-  fill: #e9c07c;
-}
-[data-climate="snow"] .sky {
-  fill: #a9c4dc;
-}
 [data-climate="snow"] .sun {
-  transform: translateY(60px);
-}
-[data-climate="snow"] .ridge-back {
-  fill: #6d8fb0;
-}
-[data-climate="snow"] .ridge-front {
-  fill: #48698c;
-}
-[data-climate="mild"] .sky {
-  fill: #d3e8d2;
+  transform: translateY(70px);
 }
 [data-climate="mild"] .sun {
-  fill: #f7c64a;
   transform: translateY(40px);
 }
+.ridge-back,
+.ridge-front,
+.ground {
+  transition: fill 900ms;
+}
+.ridge-back {
+  fill: #c99b8c;
+}
+.ridge-front {
+  fill: #5d858b;
+}
+.ground {
+  fill: #2f5660;
+}
+.shade {
+  fill: #12303a;
+  stroke: none;
+  opacity: 0.14;
+}
+.contour {
+  fill: none;
+  stroke-width: 2.5;
+  opacity: 0.55;
+}
+[data-climate="sun"] .ridge-back {
+  fill: #e39a7d;
+}
+[data-climate="sun"] .ridge-front {
+  fill: #c9745a;
+}
+[data-climate="sun"] .ground {
+  fill: #f0c48e;
+}
+[data-climate="snow"] .ridge-back {
+  fill: #94b3c0;
+}
+[data-climate="snow"] .ridge-front {
+  fill: #5f8799;
+}
 [data-climate="mild"] .ridge-back {
-  fill: #86b59b;
+  fill: #a9bf9f;
 }
 [data-climate="mild"] .ridge-front {
-  fill: #4f8f74;
+  fill: #6d9a86;
+}
+[data-climate="mild"] .ground {
+  fill: #3f6b5c;
 }
 
 .layer {
@@ -231,9 +289,22 @@
 }
 @keyframes hike {
   from {
-    offset-distance: 4%;
+    offset-distance: 22%;
   }
   to {
     offset-distance: 94%;
+  }
+}
+
+.home-hero {
+  height: 38svh;
+}
+@media (min-width: 64rem) {
+  .home-hero {
+    height: 32rem;
+  }
+  .home-hero .landscape {
+    border: 2.5px solid var(--color-ink);
+    border-radius: 0.5rem;
   }
 }

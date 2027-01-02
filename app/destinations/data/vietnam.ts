@@ -4,6 +4,14 @@ export const vietnam: Destination = {
   id: "vietnam",
   slug: { nl: "vietnam", en: "vietnam" },
   name: { nl: "Vietnam", en: "Vietnam" },
+  summary: {
+    nl: "Eten, rijstvelden en stille stranden, van noord naar zuid.",
+    en: "Food, rice fields and quiet beaches, from north to south.",
+  },
+  notFor: {
+    nl: "Sla Vietnam over als je overal tegelijk zeker wilt zijn van zon.",
+    en: "Skip Vietnam if you want guaranteed sun everywhere at once.",
+  },
   countries: ["VN"],
   dailyBudget: {
     currency: "USD",

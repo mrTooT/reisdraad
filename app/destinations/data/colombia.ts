@@ -8,6 +8,14 @@ export const colombia: Destination = {
   id: "colombia",
   slug: { nl: "colombia", en: "colombia" },
   name: { nl: "Colombia", en: "Colombia" },
+  summary: {
+    nl: "Koffiebergen, Caribische kust en Amazone in één land.",
+    en: "Coffee mountains, Caribbean coast and Amazon in one country.",
+  },
+  notFor: {
+    nl: "Sla Colombia over als je zonder veel uitzoekwerk wilt rondreizen.",
+    en: "Skip Colombia if you want to get around without much research.",
+  },
   countries: ["CO"],
   dailyBudget: {
     currency: "USD",

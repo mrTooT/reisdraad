@@ -8,6 +8,13 @@ const flakes = Array.from({ length: 34 }, (_, index) => ({
   duration: 7 + (index % 5),
 }));
 
+/** Lucht per klimaat, van boven naar de horizon. "none" staat er altijd onder. */
+const skies = {
+  none: ["#8fb9c3", "#f6d6b4", "#f2a27c"],
+  snow: ["#6f9db3", "#cfe0e4", "#f6d6c4"],
+  mild: ["#9fcabf", "#f4e3b6", "#f3bd8c"],
+};
+
 /** Versiering: laat zien wat je hebt gekozen. De antwoorden zelf staan ook in tekst op de pagina. */
 export function Landscape({ answers, done }: { answers: Answers; done: boolean }) {
   const { climate, pace, focus, budget, month, weeks } = answers;
@@ -22,9 +29,37 @@ export function Landscape({ answers, done }: { answers: Answers; done: boolean }
       data-done={done || undefined}
       viewBox="0 0 800 700"
       preserveAspectRatio="xMidYMax slice"
+      stroke="#12303a"
+      strokeWidth="5"
+      strokeLinejoin="round"
+      strokeLinecap="round"
     >
-      <rect className="sky" width="800" height="700" />
-      <circle className="sun" cx="570" cy="200" r="82" />
+      <defs>
+        {Object.entries(skies).map(([name, colors]) => (
+          <linearGradient key={name} id={`quiz-sky-${name}`} x2="0" y2="1">
+            {colors.map((color, index) => (
+              <stop key={color} offset={[0, 0.34, 0.62][index]} stopColor={color} />
+            ))}
+          </linearGradient>
+        ))}
+        <linearGradient id="quiz-fog" x2="0" y2="1">
+          <stop stopColor="#f9dcc0" stopOpacity="0" />
+          <stop offset="1" stopColor="#f9dcc0" stopOpacity=".8" />
+        </linearGradient>
+        <radialGradient id="quiz-glow">
+          <stop stopColor="#fff3d6" />
+          <stop offset="1" stopColor="#ffe2b4" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g stroke="none">
+        {Object.keys(skies).map((name) => (
+          <rect key={name} className={`sky sky-${name}`} width="800" height="700" fill={`url(#quiz-sky-${name})`} />
+        ))}
+      </g>
+      <g className="sun">
+        <circle cx="570" cy="200" r="210" fill="url(#quiz-glow)" stroke="none" />
+        <circle cx="570" cy="200" r="66" fill="#fff3d6" />
+      </g>
 
       <g className={has(month !== undefined)} fill="none" stroke="#12303a" strokeWidth="4" strokeLinecap="round">
         <g transform="translate(30 105)">
@@ -36,44 +71,47 @@ export function Landscape({ answers, done }: { answers: Answers; done: boolean }
         </g>
       </g>
 
-      <path className="ridge-back" d="M0 470L130 300l90 100 150-210 130 180 90-90 210 210v260H0z" />
+      <path className="ridge-back" d="M-10 470L130 300l90 100 150-210 130 180 90-90 220 220v260H-10z" />
+      <path className="shade" d="M370 190l130 180-70 120-40-120zM130 300l90 100-50 90-20-90zM590 280l220 220-130-20-60-90z" />
       <g className={has(climate === "snow")} fill="#fff">
         <path d="M370 190l-58 81 26-10 20 22 22-20 24 18 18-24z" />
         <path d="M130 300l-42 55 24-8 16 16 20-16 24 8z" />
         <path d="M590 280l-36 36 22-2 14 14 18-14 24 4z" />
       </g>
 
-      <path className="ridge-front" d="M0 540L160 420l130 90 170-130 150 130 90-50 100 70v170H0z" />
+      <rect y="330" width="800" height="190" fill="url(#quiz-fog)" stroke="none" />
+      <path className="ridge-front" d="M-10 548L160 420l130 90 170-130 150 130 90-50 110 76v170H-10z" />
+      <path className="contour" d="M80 560q84-92 164 0M116 566q48-58 96 0M370 540q92-120 176 0M402 548q58-78 114 0M434 556q26-38 52 0M640 556q66-58 130 0" />
       <g className={has(weeks !== undefined)}>
         <g transform="translate(-75 125)">
         <g className="balloon">
-          <path d="M330 150a58 58 0 0 1 116 0c0 38-34 58-44 84h-28c-10-26-44-46-44-84z" fill="#d9402b" />
-          <path d="M366 150c0-34 10-58 22-58s22 24 22 58c0 38-10 60-14 84h-16c-4-24-14-46-14-84z" fill="#f0ac1f" />
+          <path d="M330 150a58 58 0 0 1 116 0c0 38-34 58-44 84h-28c-10-26-44-46-44-84z" fill="#e2603f" />
+          <path d="M366 150c0-34 10-58 22-58s22 24 22 58c0 38-10 60-14 84h-16c-4-24-14-46-14-84z" fill="#ffc370" />
           <path d="M376 236l4 22m20-22l-4 22" stroke="#12303a" strokeWidth="3" />
           <rect x="376" y="256" width="24" height="18" rx="4" fill="#7a4a2b" />
         </g>
         </g>
       </g>
       <g className={has(pace === "active")}>
-        <path d="M120 640C230 600 200 540 300 520S400 440 458 384" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
-        <path d="M458 384v-44l34 13-34 13" fill="#d9402b" stroke="#12303a" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M120 640C230 600 200 540 300 520S400 440 458 384" fill="none" stroke="#e2603f" strokeWidth="8" strokeDasharray="1 17" />
+        <path d="M458 384v-44l34 13-34 13" fill="#e2603f" stroke="#12303a" strokeWidth="4" strokeLinejoin="round" />
         <g className="hiker">
           <circle cy="-34" r="9" fill="#12303a" />
           <path d="M0-25v18l-8 15M0-7l9 14M1-19l13 8v20" fill="none" stroke="#12303a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="-13" y="-25" width="10" height="17" rx="4" fill="#d9402b" />
+          <rect x="-13" y="-25" width="10" height="17" rx="4" fill="#e2603f" />
         </g>
       </g>
 
-      <path className="ground" d="M0 600q200-50 400-10t400-20v180H0z" />
+      <path className="ground" d="M-10 600q200-50 410-10t410-20v180H-10z" />
 
       <g className={has(focus === "culture")}>
-        <g transform="translate(528 420)" fill="#d9402b">
+        <g transform="translate(528 420)" fill="#e2603f">
           <path d="M-14 0q74 22 148 0l-6 24H-8z" fill="#12303a" />
           <path d="M8 24h104v14H8zM2 62h116v13H2z" />
           <path d="M16 36h17v144H16zM87 36h17v144H87z" />
         </g>
       </g>
-      <g className={has(focus === "nature")} fill="#1f6b52">
+      <g className={has(focus === "nature")} fill="#3f7561">
         {[540, 610, 690, 750].map((x, index) => (
           <g key={x} transform={`translate(${x} ${600 - (index % 2) * 18}) scale(${1 + (index % 3) * 0.2})`}>
             <path d="M-5 0h10v-18h-10z" fill="#7a4a2b" />
@@ -83,7 +121,7 @@ export function Landscape({ answers, done }: { answers: Answers; done: boolean }
       </g>
 
       <g className={has(beach)}>
-        <path d="M0 640q100-16 200 0t200 0 200 0 200 0v110H0z" fill="#2f8fb5" />
+        <path d="M-10 640q102-16 205 0t205 0 205 0 205 0v110H-10z" fill="#5fa3b3" />
         <path className="wave" d="M-100 652q50-12 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#fff" strokeWidth="4" opacity=".7" />
       </g>
       <g className={has(beach || pace === "relaxed" || climate === "sun")}>
@@ -93,25 +131,25 @@ export function Landscape({ answers, done }: { answers: Answers; done: boolean }
       <g className={has(pace === "relaxed")}>
         <g className="hammock">
           <path d="M100 525q78 92 156 0" fill="none" stroke="#12303a" strokeWidth="3" />
-          <path d="M116 540q62 74 124 0q-62 36-124 0z" fill="#f0ac1f" stroke="#12303a" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M116 540q62 74 124 0q-62 36-124 0z" fill="#ffc370" stroke="#12303a" strokeWidth="3" strokeLinejoin="round" />
           <circle cx="146" cy="556" r="10" fill="#12303a" />
         </g>
       </g>
 
       <g className={has(budget === "low")}>
-        <path d="M392 636l50-76 50 76z" fill="#f0ac1f" />
+        <path d="M392 636l50-76 50 76z" fill="#ffc370" />
         <path d="M428 636l14-46 14 46z" fill="#12303a" />
       </g>
       <g className={has(budget === "middle" || budget === "high")}>
         <path d="M392 580h100v56H392z" fill="#fff" />
-        <path d="M380 584l62-46 62 46z" fill="#d9402b" />
+        <path d="M380 584l62-46 62 46z" fill="#e2603f" />
         <path d="M430 604h22v32h-22z" fill="#12303a" />
-        <path d="M402 596h18v16h-18zM464 596h18v16h-18z" fill="#f0ac1f" />
+        <path d="M402 596h18v16h-18zM464 596h18v16h-18z" fill="#ffc370" />
       </g>
       <g className={has(budget === "high")}>
         <path d="M492 556h84v80h-84z" fill="#fff" />
-        <path d="M484 548h100v12H484z" fill="#d9402b" />
-        <path d="M502 572h26v20h-26zM540 572h26v20h-26zM502 604h26v20h-26zM540 604h26v20h-26z" fill="#f0ac1f" />
+        <path d="M484 548h100v12H484z" fill="#e2603f" />
+        <path d="M502 572h26v20h-26zM540 572h26v20h-26zM502 604h26v20h-26zM540 604h26v20h-26z" fill="#ffc370" />
       </g>
 
       <g className={has(focus === "food")}>
@@ -122,18 +160,19 @@ export function Landscape({ answers, done }: { answers: Answers; done: boolean }
             <path d="M34-22q-14-18 0-34t0-34" />
           </g>
           <path d="M40-4L96-74M54-2L112-64" stroke="#7a4a2b" strokeWidth="7" strokeLinecap="round" />
-          <ellipse rx="86" ry="17" fill="#f0ac1f" />
-          <path d="M-86 0a86 78 0 0 0 172 0q-86 34-172 0z" fill="#d9402b" />
+          <ellipse rx="86" ry="17" fill="#ffc370" />
+          <path d="M-86 0a86 78 0 0 0 172 0q-86 34-172 0z" fill="#e2603f" />
           <path d="M-34 72h68v13h-68z" fill="#12303a" />
         </g>
       </g>
 
       <g className={has(climate === "snow")} fill="#fff">
-        <path d="M0 640q200-50 400-14t400-16v140H0z" opacity=".85" />
+        <path d="M-10 640q200-50 410-14t410-16v140H-10z" />
         {flakes.map(({ x, rest, size, delay, duration }) => (
           <circle
             key={x}
             className="flake"
+            stroke="none"
             cx={x}
             r={size}
             style={{
@@ -153,7 +192,7 @@ function Palm({ x, lean }: { x: number; lean: number }) {
     <g transform={`translate(${x} 640)`}>
       <g className="palm">
         <path d={`M-7 0Q${lean - 6}-80 ${lean}-150l10 2Q${lean + 8}-80 9 0z`} fill="#7a4a2b" />
-        <g transform={`translate(${lean + 4} -150)`} fill="#1f8a5f">
+        <g transform={`translate(${lean + 4} -150)`} fill="#3f7561">
           <path d="M0 0q-44-46-84-6q42-16 84 6z" />
           <path d="M0 0q44-46 84-6q-42-16-84 6z" />
           <path d="M0 0q-54-8-66 46q24-40 66-46z" />

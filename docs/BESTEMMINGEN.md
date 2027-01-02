@@ -2,8 +2,10 @@
 
 1. Kopieer een bestand in `app/destinations/data` en pas alles aan.
 2. Voeg de bestemming toe aan de lijst in `app/destinations/index.server.ts`.
-3. Draai `npm run check`. De controle meldt een ontbrekende bron, maand of vertaling.
-4. Open elke bron zelf voordat je een pull request maakt.
+3. Zet de kaart en spelden in `scripts/make-maps.mjs` en draai `node scripts/make-maps.mjs`.
+4. Teken een landschap in `app/components/scene.tsx`.
+5. Draai `npm run check`. De controle meldt een ontbrekende bron, maand of vertaling.
+6. Open elke bron zelf voordat je een pull request maakt.
 
 ## Regels voor feiten
 
@@ -16,3 +18,7 @@
 ## Waarom deze teksten niet in de taalbestanden staan
 
 Feiten en vertalingen van een bestemming horen bij elkaar en gaan niet allemaal naar de browser. Ze staan daarom samen in het databestand. TypeScript en de tests dwingen af dat elke taal er is. Vaste waarden, zoals redenen en interesses, staan wel in `app/i18n/locales`.
+
+## Beste tijd
+
+De app rekent dit zelf uit: de maanden waarin het in de meeste gebieden tegelijk goed is. Voor Japan is dat alleen oktober, terwijl het voorjaar in een deel van het land ook mooi is. Dat zie je terug in de balken per gebied.

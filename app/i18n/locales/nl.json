@@ -4,7 +4,8 @@
     "description": "Kies een bestemming, maak je route per dag en heb onderweg alles bij de hand."
   },
   "nav": {
-    "skip": "Naar de inhoud"
+    "skip": "Naar de inhoud",
+    "destinations": "Bestemmingen"
   },
   "home": {
     "title": "Weken weg, zonder dertig tabbladen open",
@@ -65,7 +66,39 @@
       "nature": "Natuur",
       "wildlife": "Dieren in het wild",
       "winterSports": "Wintersport"
-    }
+    },
+    "list": {
+      "title": "Drie landen, eerlijk uitgezocht",
+      "metaTitle": "Bestemmingen | {{brand}}",
+      "intro": "Per land zie je wanneer je moet gaan, wat het kost en wat er tegen pleit.",
+      "quiz": "Nog geen idee? Doe de zes vragen"
+    },
+    "metaTitle": "{{name}}: beste maanden, budget en tips | {{brand}}",
+    "back": "Alle bestemmingen",
+    "range": "{{from}} t/m {{to}}",
+    "fact": {
+      "when": "Beste tijd",
+      "budget": "Per dag",
+      "weeks": "Trek uit",
+      "notFor": "Niets voor jou?"
+    },
+    "goodEverywhere": "Overal goed weer",
+    "goodIn": "Goed weer in {{good}} van de {{total}} gebieden",
+    "budgetSmart": "{{from}} tot {{to}}",
+    "budgetNote": "Per persoon, zonder vlucht. Comfortabel reizen kost {{from}} tot {{to}}.",
+    "weeksIdeal": "{{from}} tot {{to}} weken",
+    "weeksMinimum_one": "Minstens {{count}} week",
+    "weeksMinimum_other": "Minstens {{count}} weken",
+    "placesTitle": "Minder bekend, wel de moeite waard",
+    "mapLabel": "Kaart van {{name}} met {{places}}",
+    "monthsTitle": "Waar is het wanneer goed?",
+    "monthsWhy": "Waarom per maand",
+    "downsidesTitle": "Wat ertegen pleit",
+    "sourcesTitle": "Waar dit vandaan komt",
+    "sourcesNote": "De oordelen per maand zijn onze eigen inschatting op basis van deze bronnen.",
+    "checked": "gecontroleerd op {{date}}",
+    "monthText": "{{month}}: {{rating}}. {{reason}}.",
+    "sourceNumber": "Bron {{number}}"
   },
   "quiz": {
     "metaTitle": "Waar gaat je reis heen? | {{brand}}",
@@ -132,7 +165,8 @@
         "weeks_one": "Je hebt er minstens {{count}} week voor nodig",
         "weeks_other": "Je hebt er minstens {{count}} weken voor nodig"
       },
-      "place": "Minder bekend: {{place}}"
+      "place": "Minder bekend: {{place}}",
+      "more": "Bekijk {{name}}"
     }
   },
   "error": {

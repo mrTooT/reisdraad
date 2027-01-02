@@ -15,7 +15,14 @@ De zelfstandige reiziger die avontuur zoekt en liever een bijzondere plek betaal
 
 ## Wat er nu staat
 
-Een tijdelijke basis: lichtblauwe achtergrond, donkere inkt, drie draadkleuren en het lettertype Bricolage Grotesque. De gestippelde draad verbindt wat er op een dag gebeurt. Dit is nog geen gekozen stijl.
+**Ochtendmist met de lijnen van een wandelkaart.** Gekozen door mrTooT na een knock-out tussen acht stijlen.
+
+- **Beeld:** elke bestemming heeft een eigen getekend landschap in ochtendlicht, met dikke inktlijnen zoals in een strip. Zie `app/components/scene.tsx`. Geen foto's.
+- **Kleur:** perzik als achtergrond, inktblauw voor tekst en lijnen, koraal voor spelden en route, zongeel voor nadruk, mistblauw voor water. De waarden staan in `app/app.css`.
+- **Letters:** Barlow Condensed voor titels en feiten, Barlow voor de rest.
+- **Informatie:** feiten in kaders met een lijn van 2,5 px. Liever een kaart, balk of teken dan een alinea. Nooit alleen kleur.
+- **Kaart:** echte landsgrenzen, met spelden voor de minder bekende plekken.
+- **Stippellijn:** is altijd een route. In de quiz langs de vragen, onderweg langs een dag.
 
 ## Voorbeelden
 
@@ -27,7 +34,8 @@ We gebruiken voorbeelden voor richting. We nemen geen vormgeving, teksten of fot
 
 ## Open vragen
 
-- Fotografie, illustratie of vooral typografie? Waar komt beeld met de juiste licentie vandaan?
+- Wie tekent de landschappen als er meer bestemmingen bij komen?
+- Menubalk onderin, zodra Plannen en Onderweg bestaan?
 - Hoe verschilt Wayloom straks van Reisdraad: alleen de naam, of ook de stijl?
 - Donkere modus voor onderweg?
 
@@ -37,3 +45,6 @@ We gebruiken voorbeelden voor richting. We nemen geen vormgeving, teksten of fot
 | --- | --- | --- |
 | 31-12-2026 | Ontwerp groeit mee met de stories | Zo ontwerpen we alleen wat we echt bouwen |
 | 31-12-2026 | De quiz heeft een getekend landschap dat meeverandert met je antwoorden | Speels en herkenbaar, zonder foto's of licenties. Stijl is nog voorlopig |
+| 02-01-2027 | Stijl: beeld en kleuren van "Ochtendmist", informatie en striplijnen van "Wandelkaart" | Keuze van mrTooT na zeven duels. Finalist was Wandelkaart, halve finale Reisblad en Lampionnen |
+| 02-01-2027 | De app begint bij wat voor reis je zoekt, een land is de uitkomst | mrTooT: eerst bepalen wat iemand wil |
+| 02-01-2027 | Eerst web, later iOS en Android | Web is te delen met een link. Een app wordt pas nuttig bij Onderweg, met offline en meldingen |

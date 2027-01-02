@@ -4,7 +4,8 @@
     "description": "Pick a destination, shape your route day by day and keep everything at hand on the road."
   },
   "nav": {
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "destinations": "Destinations"
   },
   "home": {
     "title": "Weeks away, without thirty open tabs",
@@ -65,7 +66,39 @@
       "nature": "Nature",
       "wildlife": "Wildlife",
       "winterSports": "Winter sports"
-    }
+    },
+    "list": {
+      "title": "Three countries, honestly researched",
+      "metaTitle": "Destinations | {{brand}}",
+      "intro": "For each country: when to go, what it costs and what speaks against it.",
+      "quiz": "No idea yet? Answer six questions"
+    },
+    "metaTitle": "{{name}}: best months, budget and tips | {{brand}}",
+    "back": "All destinations",
+    "range": "{{from}} to {{to}}",
+    "fact": {
+      "when": "Best time",
+      "budget": "Per day",
+      "weeks": "Allow",
+      "notFor": "Not for you?"
+    },
+    "goodEverywhere": "Good weather everywhere",
+    "goodIn": "Good weather in {{good}} of {{total}} regions",
+    "budgetSmart": "{{from}} to {{to}}",
+    "budgetNote": "Per person, without flights. Travelling in comfort costs {{from}} to {{to}}.",
+    "weeksIdeal": "{{from}} to {{to}} weeks",
+    "weeksMinimum_one": "At least {{count}} week",
+    "weeksMinimum_other": "At least {{count}} weeks",
+    "placesTitle": "Lesser known, well worth it",
+    "mapLabel": "Map of {{name}} showing {{places}}",
+    "monthsTitle": "Where is it good, and when?",
+    "monthsWhy": "Why, month by month",
+    "downsidesTitle": "What speaks against it",
+    "sourcesTitle": "Where this comes from",
+    "sourcesNote": "The monthly ratings are our own judgement, based on these sources.",
+    "checked": "checked on {{date}}",
+    "monthText": "{{month}}: {{rating}}. {{reason}}.",
+    "sourceNumber": "Source {{number}}"
   },
   "quiz": {
     "metaTitle": "Where will your trip take you? | {{brand}}",
@@ -132,7 +165,8 @@
         "weeks_one": "You need at least {{count}} week",
         "weeks_other": "You need at least {{count}} weeks"
       },
-      "place": "Lesser known: {{place}}"
+      "place": "Lesser known: {{place}}",
+      "more": "View {{name}}"
     }
   },
   "error": {

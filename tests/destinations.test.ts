@@ -7,7 +7,11 @@ import {
   ratings,
   type Destination,
 } from "../app/destinations/schema";
-import { resources } from "../app/i18n/create-i18n";
+import { mapWidth } from "../app/destinations/maps";
+import { bestMonths, monthRanges } from "../app/destinations/months";
+import { toDetail } from "../app/destinations/view.server";
+import type { Locale } from "../app/i18n/config";
+import { createI18n, resources } from "../app/i18n/create-i18n";
 
 const messages = (change: (copy: Destination) => void) => {
   const copy = structuredClone(destinations[0]!);
@@ -67,5 +71,44 @@ describe("vertalingen van vaste waarden", () => {
       expect(Object.keys(rating).sort()).toEqual([...ratings].sort());
       expect(Object.keys(interest).sort()).toEqual([...interests].sort());
     });
+  }
+});
+
+describe("beste maanden", () => {
+  const best = (slug: string) => bestMonths(findDestination(slug, "nl")!.regions);
+
+  it("kiest de maanden waarin de meeste gebieden goed zijn", () => {
+    expect(best("vietnam")).toEqual({ good: 3, months: [2, 3, 4] });
+    expect(best("japan")).toEqual({ good: 3, months: [10] });
+    expect(best("colombia")).toEqual({ good: 2, months: [1, 2, 3, 8, 12] });
+  });
+  it("maakt reeksen, ook over de jaarwisseling", () => {
+    expect(monthRanges([1, 2, 3, 8, 12])).toEqual([[12, 3], [8, 8]]);
+    expect(monthRanges([2, 3, 4])).toEqual([[2, 4]]);
+    expect(monthRanges([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])).toEqual([[1, 12]]);
+  });
+});
+
+describe("bestemmingspagina", () => {
+  for (const locale of Object.keys(resources) as Locale[]) {
+    for (const destination of destinations) {
+      it(`${destination.id} is compleet in ${locale}`, () => {
+        const detail = toDetail(destination, locale, createI18n(locale));
+        // Elke plek staat op de kaart, en binnen beeld.
+        for (const { id } of detail.places) {
+          const pin = detail.map.pins[id];
+          expect(pin, id).toBeDefined();
+          expect(pin!.x).toBeGreaterThan(0);
+          expect(pin!.x).toBeLessThan(mapWidth);
+          expect(pin!.y).toBeLessThan(detail.map.height);
+        }
+        // Elk bronnummer verwijst naar een bron onderaan de pagina.
+        const numbers = [...detail.places, ...detail.regions, ...detail.downsides]
+          .flatMap(({ sources }) => sources)
+          .concat(Object.values(detail.factSources).flat());
+        for (const number of numbers) expect(detail.sources[number - 1]).toBeDefined();
+        expect(JSON.stringify(detail)).not.toContain("destination.");
+      });
+    }
   }
 });
