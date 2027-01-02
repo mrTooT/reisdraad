@@ -37,4 +37,5 @@ Reisapp voor lange reizen. Eerst Nederland (Reisdraad), later internationaal (Wa
 
 - Een story per branch en pull request, met `Closes #nummer`.
 - Bouw alleen wat in de acceptatiecriteria staat.
+- Verandert een story hoe de code werkt, werk dan `docs/CODE.md` bij. mrTooT gebruikt die om de code te leren. Controleer ook of de oefeningen nog kloppen.
 - Merge niet zelf. Deploy niet zelf. Zet geen geheimen in de code, de repo of een issue.
