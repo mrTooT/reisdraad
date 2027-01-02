@@ -9,7 +9,8 @@ React Router in framework mode, met TypeScript. De server maakt de eerste pagina
 | Onderdeel | Waarvoor |
 | --- | --- |
 | React Router | Pagina's, data ophalen en wijzigen, server |
-| Tailwind | Opmaak in de component. Herhaalde vormen staan in `app/app.css` |
+| CSS Modules | Opmaak per component, in een eigen bestand |
+| SVGR | Maakt van een `.svg` een component, als CSS erbij moet kunnen |
 | Zod | Controleert de data van landen bij het opstarten |
 | i18next | Teksten per taal |
 | Vitest | Tests |
@@ -37,13 +38,35 @@ Je hebt dus bijna nooit `useEffect` nodig om data op te halen. Het type van `loa
 | `app/saved` | Bewaarde plekken |
 | `app/components` | Onderdelen die meerdere pagina's gebruiken |
 | `app/i18n` | Talen, teksten, datums en prijzen |
+| `app/styles` | Kleuren, lettertypes en gedeelde vormen |
 | `tests` | Tests |
 
-Drie afspraken in namen:
+Afspraken in namen:
 
+- `.module.css`: opmaak van een component.
+- `.types.ts`: types en props.
 - `.server.ts`: komt nooit in de browser terecht. Hier horen sleutels en later de database.
 - `+types/...`: maakt React Router zelf. Niet aanpassen.
 - `~/`: betekent de map `app`.
+
+## Een onderdeel heeft meerdere bestanden
+
+In een `.tsx` staan alleen HTML en gedrag. Kijk naar het hartje, in `app/components/save-button`:
+
+| Bestand | Wat erin staat |
+| --- | --- |
+| `save-button.tsx` | HTML en wat er gebeurt als je klikt |
+| `save-button.module.css` | Opmaak |
+| `save-button.types.ts` | Welke props de component krijgt |
+| `heart.svg` | De tekening |
+
+**Opmaak.** `styles.button` in de `.tsx` verwijst naar `.button` in de CSS ernaast. Vite maakt die naam uniek, dus twee componenten mogen allebei `.button` gebruiken. Wat op meerdere pagina's terugkomt, zoals `frame` en `display`, staat in `app/styles/shared.css`. Kleuren staan in `app/styles/tokens.css`.
+
+**Opmaak die van iets afhangt.** De `.tsx` zegt alleen wat er aan de hand is, bijvoorbeeld `data-fit="great"`. De CSS bepaalt hoe dat eruitziet. Het duidelijkste voorbeeld is `app/quiz/landscape`: de antwoorden staan als `data-climate` en `data-focus` op de svg, en de CSS laat de juiste lagen zien.
+
+**Types.** De meeste types schrijven we niet zelf, maar leiden we af. `Destination` in `app/destinations/destination.types.ts` volgt uit de controle in `app/destinations/schema.ts`. Verander je de controle, dan verandert het type mee.
+
+`tests/structure.test.ts` bewaakt deze indeling.
 
 ## Volg een klik: "Zon op mijn gezicht"
 
@@ -53,14 +76,14 @@ De quiz bewaart niets in React. **De URL is het geheugen.** Daarom werken de ter
 2. Je klikt. De URL wordt `/nl/quiz?climate=sun`. De browser haalt `/nl/quiz.data?climate=sun` op: alleen data, geen hele pagina.
 3. De `loader` draait op de server. `readAnswers` in `app/quiz/questions.ts` leest de URL en gooit onzin weg.
 4. `currentStep` telt de antwoorden. Een antwoord betekent: toon vraag twee.
-5. De component krijgt nieuwe `loaderData` en tekent de volgende vraag. `app/quiz/landscape.tsx` laat de zon zien.
+5. De component krijgt nieuwe `loaderData` en tekent de volgende vraag. `app/quiz/landscape/landscape.module.css` laat de zon zien.
 6. Na vraag zes roept de loader `findMatches` in `app/quiz/score.ts` aan. Dan zie je de landen.
 
 Zelf zien: open in Chrome de ontwikkelaarstools, kies **Network** en daarna **Fetch/XHR**, en beantwoord een vraag.
 
 ## Volg een klik: het hartje
 
-1. `app/components/save-button.tsx` stuurt met een `fetcher` de plek naar `/nl/save`. Een fetcher verstuurt iets zonder dat je van pagina wisselt.
+1. `app/components/save-button/save-button.tsx` stuurt met een `fetcher` de plek naar `/nl/save`. Een fetcher verstuurt iets zonder dat je van pagina wisselt.
 2. Het hartje kleurt meteen, nog voor de server antwoordt. Dat heet *optimistic UI*: je toont vast wat waarschijnlijk gaat gebeuren.
 3. De `action` in `app/routes/save.ts` controleert of de plek bestaat en zet de lijst in een cookie.
 4. React Router draait daarna de loaders van de pagina opnieuw. Zo klopt de teller bovenaan, zonder dat wij iets hoeven bij te werken.
@@ -107,7 +130,7 @@ Zo helpen types en tests je door een wijziging heen.
 
 ### 4. Een te lang bestand opsplitsen
 
-`app/routes/destination.tsx` doet te veel. Verplaats `RegionMonths` naar een eigen bestand in `app/components`. De pagina moet er precies hetzelfde uitzien en `npm run check` moet slagen. Maak er een pull request van, dan is dit je eerste echte verbetering.
+`app/routes/destination.tsx` doet te veel. Verplaats `RegionMonths` naar een eigen map in `app/components`, met de `.tsx`, `.module.css` en `.types.ts` die erbij horen. Zoek uit welke klassen de pagina zelf ook nog gebruikt. De pagina moet er precies hetzelfde uitzien en `npm run check` moet slagen. Maak er een pull request van, dan is dit je eerste echte verbetering.
 
 ## Als iets niet werkt
 
