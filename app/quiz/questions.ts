@@ -1,3 +1,5 @@
+import type { Answers } from "./questions.types";
+
 export const any = "any";
 
 export const questions = [
@@ -16,14 +18,6 @@ export const questions = [
   },
   { id: "weeks", multiple: false, options: ["2", "3", "4", "6"] },
 ] as const;
-
-type Question = (typeof questions)[number];
-export type QuestionId = Question["id"];
-type Answer<Q extends Question> =
-  (Q["multiple"] extends true ? Q["options"][number][] : Q["options"][number]) | typeof any;
-/** Een ontbrekend antwoord is nog niet gegeven. "any" betekent: maakt niet uit. */
-export type Answers = { [Q in Question as Q["id"]]?: Answer<Q> };
-export type Focus = Extract<Question, { id: "focus" }>["options"][number];
 
 /** Leest antwoorden uit de URL en stopt bij het eerste ontbrekende of ongeldige antwoord. */
 export function readAnswers(params: URLSearchParams): Answers {

@@ -4,10 +4,11 @@ import { data, Link, Outlet } from "react-router";
 import { isAvailable, isLocale, locales } from "~/i18n/config";
 import { destinationsPath } from "~/destinations/paths";
 import { createI18n } from "~/i18n/create-i18n";
-import { HeartIcon } from "~/components/save-button";
+import HeartIcon from "~/components/save-button/heart.svg?react";
 import { savedPath } from "~/saved/paths";
 import { readSaved } from "~/saved/saved.server";
 import type { Route } from "./+types/locale-layout";
+import styles from "./locale-layout.module.css";
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const { locale } = params;
@@ -23,26 +24,24 @@ export default function LocaleLayout({ loaderData }: Route.ComponentProps) {
 
   return (
     <I18nextProvider i18n={i18n}>
-      <a className="skip-link" href="#main">
+      <a className={styles.skip} href="#main">
         {i18n.t("nav.skip")}
       </a>
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2 sm:px-8">
-        <Link to={`/${locale}`} className="display inline-flex min-h-11 items-center text-3xl">
+      <header className={`page ${styles.header}`}>
+        <Link to={`/${locale}`} className={`display tap-link ${styles.brand}`}>
           {locales[locale].brand}
         </Link>
-        <nav className="flex items-center gap-x-5">
-          <Link
-            to={destinationsPath(locale)}
-            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-          >
+        <nav className={styles.nav}>
+          <Link to={destinationsPath(locale)} className={`link tap-link ${styles.navLink}`}>
             {i18n.t("nav.destinations")}
           </Link>
           <Link
             to={savedPath(locale)}
             aria-label={i18n.t("nav.saved", { count: saved.length })}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 font-semibold"
+            className={`tap-link ${styles.saved}`}
+            data-filled={saved.length > 0 || undefined}
           >
-            <HeartIcon filled={saved.length > 0} className="w-6" />
+            <HeartIcon aria-hidden className={styles.heart} />
             {saved.length > 0 && saved.length}
           </Link>
         </nav>

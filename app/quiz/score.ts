@@ -1,5 +1,7 @@
-import type { Destination, MonthReason } from "~/destinations/schema";
-import { any, type Answers, type Focus } from "./questions";
+import { any } from "./questions";
+import type { Destination, MonthReason } from "~/destinations/destination.types";
+import type { Answers, Focus } from "./questions.types";
+import type { Match } from "./score.types";
 
 const climates: Record<"snow" | "sun" | "mild", readonly MonthReason[]> = {
   snow: ["snow"],
@@ -23,21 +25,6 @@ const focuses: Record<Focus, readonly string[]> = {
 const budgetLimits = { low: 80, middle: 160, high: Infinity };
 
 export const fits = ["great", "partly"] as const;
-
-export interface Match {
-  destination: Destination;
-  fit: (typeof fits)[number];
-  score: number;
-  /** Gebieden die passen bij de gekozen maand en het gekozen weer. */
-  regionIds: string[];
-  /** Maanden waarin het weer past. Kan het niet in de gekozen maand, dan staan hier de andere. */
-  months: number[];
-  pros: ("focus" | "pace" | "budget" | "weeks")[];
-  cons: ("weather" | "focus" | "budget" | "weeks")[];
-  /** Wat je belangrijk vindt: waar dit land sterk in is, en waarin minder. */
-  strong: Focus[];
-  weak: Focus[];
-}
 
 /** Geeft null als het gevraagde weer er in geen enkele maand is, zoals sneeuw in Vietnam. */
 export function scoreDestination(destination: Destination, answers: Answers): Match | null {

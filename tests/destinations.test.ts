@@ -1,17 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { destinations, findDestination } from "../app/destinations/index.server";
-import {
-  destinationSchema,
-  interests,
-  monthReasons,
-  ratings,
-  type Destination,
-} from "../app/destinations/schema";
-import { mapWidth } from "../app/destinations/maps";
+import { destinationSchema, interests, monthReasons, ratings } from "../app/destinations/schema";
 import { bestMonths, monthRanges } from "../app/destinations/months";
 import { toDetail } from "../app/destinations/view.server";
-import type { Locale } from "../app/i18n/config";
 import { createI18n, resources } from "../app/i18n/create-i18n";
+import type { Destination } from "../app/destinations/destination.types";
+import type { Locale } from "../app/i18n/config.types";
 
 const messages = (change: (copy: Destination) => void) => {
   const copy = structuredClone(destinations[0]!);
@@ -49,16 +43,12 @@ describe("controle op fouten", () => {
     expect(messages((copy) => copy.regions[0]!.months.pop())).not.toBeNull();
   });
   it("weigert een ontbrekende of lege vertaling", () => {
-    expect(
-      messages((copy) => Reflect.deleteProperty(copy.places[0]!.why, "en")),
-    ).not.toBeNull();
+    expect(messages((copy) => Reflect.deleteProperty(copy.places[0]!.why, "en"))).not.toBeNull();
     expect(messages((copy) => (copy.places[0]!.why.en = " "))).not.toBeNull();
   });
   it("weigert een onbekend gebied, een onveilige link en een omgedraaid budget", () => {
     expect(messages((copy) => (copy.places[0]!.region = "maan"))).toContain("onbekend gebied");
-    expect(
-      messages((copy) => (copy.sources.climate!.url = "javascript:alert(1)")),
-    ).not.toBeNull();
+    expect(messages((copy) => (copy.sources.climate!.url = "javascript:alert(1)"))).not.toBeNull();
     expect(messages((copy) => (copy.dailyBudget.smart.to = 1))).not.toBeNull();
   });
 });
@@ -83,7 +73,10 @@ describe("beste maanden", () => {
     expect(best("colombia")).toEqual({ good: 2, months: [1, 2, 3, 8, 12] });
   });
   it("maakt reeksen, ook over de jaarwisseling", () => {
-    expect(monthRanges([1, 2, 3, 8, 12])).toEqual([[12, 3], [8, 8]]);
+    expect(monthRanges([1, 2, 3, 8, 12])).toEqual([
+      [12, 3],
+      [8, 8],
+    ]);
     expect(monthRanges([2, 3, 4])).toEqual([[2, 4]]);
     expect(monthRanges([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])).toEqual([[1, 12]]);
   });
@@ -95,12 +88,11 @@ describe("bestemmingspagina", () => {
       it(`${destination.id} is compleet in ${locale}`, () => {
         const detail = toDetail(destination, locale, createI18n(locale));
         // Elke plek staat op de kaart, en binnen beeld.
-        for (const { id } of detail.places) {
-          const pin = detail.map.pins[id];
+        for (const { id, pin } of detail.places) {
           expect(pin, id).toBeDefined();
-          expect(pin!.x).toBeGreaterThan(0);
-          expect(pin!.x).toBeLessThan(mapWidth);
-          expect(pin!.y).toBeLessThan(detail.map.height);
+          expect(pin.x).toBeGreaterThan(0);
+          expect(pin.x).toBeLessThan(100);
+          expect(pin.y).toBeLessThan(100);
         }
         // Elk bronnummer verwijst naar een bron onderaan de pagina.
         const numbers = [...detail.places, ...detail.regions, ...detail.downsides]

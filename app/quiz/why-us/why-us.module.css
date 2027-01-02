@@ -1,0 +1,36 @@
+.why {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--color-deep);
+  color: var(--color-surface);
+  scroll-margin-top: 1rem;
+}
+.title {
+  font-size: 2.25rem;
+  line-height: 1.11;
+  text-wrap: balance;
+}
+.reasons {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.reason {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  column-gap: 1rem;
+}
+.icon {
+  width: 2.5rem;
+  margin-top: 0.125rem;
+  color: var(--color-sun);
+}
+.name {
+  font-size: 1.5rem;
+  line-height: 1.333;
+}
+.text {
+  margin-top: 0.25rem;
+}

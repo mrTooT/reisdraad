@@ -1,4 +1,4 @@
-import type { Locale } from "~/i18n/config";
+import type { Locale } from "~/i18n/config.types";
 
 export const savedSegment: Record<Locale, string> = { nl: "bewaard", en: "saved" };
 

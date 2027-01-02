@@ -1,8 +1,9 @@
 import { createInstance, type i18n } from "i18next";
 import { initReactI18next } from "react-i18next";
-import { defaultLocale, locales, type Locale } from "./config";
+import { defaultLocale, locales } from "./config";
 import en from "./locales/en.json";
 import nl from "./locales/nl.json";
+import type { Locale } from "./config.types";
 
 export const resources = {
   nl: { translation: nl },

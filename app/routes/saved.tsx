@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { data, Link } from "react-router";
-import { CountryMap } from "~/components/country-map";
-import { SaveButton } from "~/components/save-button";
+import { CountryMap } from "~/components/country-map/country-map";
+import { SaveButton } from "~/components/save-button/save-button";
 import { destinations } from "~/destinations/index.server";
-import { maps } from "~/destinations/maps";
+import { mapLayouts } from "~/destinations/map-layout";
 import { destinationsPath } from "~/destinations/paths";
 import { isLocale, localeFromPath } from "~/i18n/config";
 import { createI18n } from "~/i18n/create-i18n";
@@ -12,6 +12,7 @@ import { placeKey } from "~/saved/list";
 import { savedSegment } from "~/saved/paths";
 import { readSaved } from "~/saved/saved.server";
 import type { Route } from "./+types/saved";
+import styles from "./saved.module.css";
 
 export async function loader({ params, request, url }: Route.LoaderArgs) {
   const { locale } = params;
@@ -20,6 +21,7 @@ export async function loader({ params, request, url }: Route.LoaderArgs) {
   }
   const saved = await readSaved(request);
   const countries = destinations.flatMap((destination) => {
+    const layout = mapLayouts[destination.id]!;
     const places = destination.places
       .filter(({ id }) => saved.includes(placeKey(destination.id, id)))
       .map(({ id, name, why }) => ({
@@ -27,13 +29,14 @@ export async function loader({ params, request, url }: Route.LoaderArgs) {
         key: placeKey(destination.id, id),
         name: name[locale],
         why: why[locale],
+        pin: layout.pins[id]!,
       }));
     if (places.length === 0) return [];
     return {
       id: destination.id,
       name: destination.name[locale],
       path: destinationsPath(locale, destination.slug[locale]),
-      map: maps[destination.id]!,
+      mapSize: { width: layout.width, height: layout.height },
       places,
     };
   });
@@ -50,35 +53,37 @@ export default function Saved({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-4 pb-16 sm:px-8">
-      <h1 className="display text-5xl sm:text-7xl">{t("saved.title")}</h1>
+    <div className={`page ${styles.page}`}>
+      <h1 className={`display ${styles.title}`}>{t("saved.title")}</h1>
       {countries.length === 0 ? (
         <>
-          <p className="mt-3 max-w-[48ch] text-lg">{t("saved.empty")}</p>
-          <Link to={`/${locale}/quiz`} className="button mt-6 w-full sm:w-auto">
+          <p className={styles.intro}>{t("saved.empty")}</p>
+          <Link to={`/${locale}/quiz`} className={`button ${styles.cta}`}>
             {t("home.cta")}
           </Link>
         </>
       ) : (
         <>
-          <p className="mt-3 max-w-[52ch] text-lg">{t("saved.intro")}</p>
+          <p className={styles.intro}>{t("saved.intro")}</p>
           {countries.map((country) => (
-            <section key={country.id} aria-labelledby={`saved-${country.id}`} className="mt-10">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-                <h2 id={`saved-${country.id}`} className="display text-4xl sm:text-5xl">
+            <section
+              key={country.id}
+              aria-labelledby={`saved-${country.id}`}
+              className={styles.country}
+            >
+              <div className={styles.head}>
+                <h2 id={`saved-${country.id}`} className={`display ${styles.name}`}>
                   {country.name}
                 </h2>
-                <Link
-                  to={country.path}
-                  className="inline-flex min-h-11 items-center underline underline-offset-4"
-                >
+                <Link to={country.path} className="link tap-link">
                   {t("quiz.result.more", { name: country.name })}
                 </Link>
               </div>
-              <div className="mt-3 grid gap-5 lg:grid-cols-2 lg:items-start">
-                <div className="frame overflow-hidden">
+              <div className={styles.content}>
+                <div className={`frame ${styles.map}`}>
                   <CountryMap
-                    map={country.map}
+                    id={country.id}
+                    size={country.mapSize}
                     places={country.places}
                     label={t("destination.mapLabel", {
                       name: country.name,
@@ -89,12 +94,12 @@ export default function Saved({ loaderData }: Route.ComponentProps) {
                     })}
                   />
                 </div>
-                <ul className="grid gap-4">
+                <ul className={styles.places}>
                   {country.places.map((place) => (
-                    <li key={place.id} className="frame p-4">
-                      <h3 className="display text-3xl">{place.name}</h3>
-                      <p className="mt-2">{place.why}</p>
-                      <SaveButton place={place.key} name={place.name} className="mt-3" />
+                    <li key={place.id} className={`frame ${styles.place}`}>
+                      <h3 className={`display ${styles.placeName}`}>{place.name}</h3>
+                      <p className={styles.why}>{place.why}</p>
+                      <SaveButton place={place.key} name={place.name} className={styles.save} />
                     </li>
                   ))}
                 </ul>

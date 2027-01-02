@@ -1,12 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { data, Link } from "react-router";
-import { Scene } from "~/components/scene";
+import { Scene } from "~/components/scene/scene";
 import { destinations } from "~/destinations/index.server";
 import { destinationSegment, destinationsPath } from "~/destinations/paths";
 import { toCard } from "~/destinations/view.server";
 import { isLocale, localeFromPath } from "~/i18n/config";
 import { createI18n } from "~/i18n/create-i18n";
 import type { Route } from "./+types/destinations";
+import styles from "./destinations.module.css";
 
 export function loader({ params, url }: Route.LoaderArgs) {
   const { locale } = params;
@@ -31,33 +32,33 @@ export default function Destinations({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-4 pb-16 sm:px-8">
-      <h1 className="display max-w-[16ch] text-5xl sm:text-7xl">{t("destination.list.title")}</h1>
-      <p className="mt-3 max-w-[52ch] text-lg">{t("destination.list.intro")}</p>
-      <ul className="mt-8 grid gap-5 md:grid-cols-3">
+    <div className={`page ${styles.destinations}`}>
+      <h1 className={`display ${styles.title}`}>{t("destination.list.title")}</h1>
+      <p className={styles.intro}>{t("destination.list.intro")}</p>
+      <ul className={styles.list}>
         {cards.map((card) => (
-          <li key={card.id} className="frame relative flex flex-col overflow-hidden">
-            <Scene id={card.id} className="block h-44 w-full" />
-            <div className="flex-1 border-t-[2.5px] border-ink p-5">
-              <h2 className="display text-4xl">
-                <Link to={destinationsPath(locale, card.slug)} className="after:absolute after:inset-0">
+          <li key={card.id} className={`frame ${styles.card}`}>
+            <Scene id={card.id} className={styles.scene} />
+            <div className={styles.body}>
+              <h2 className={`display ${styles.name}`}>
+                <Link to={destinationsPath(locale, card.slug)} className={styles.link}>
                   {card.name}
                 </Link>
               </h2>
-              <p className="mt-1.5">{card.summary}</p>
-              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                <dt className="text-muted">{t("destination.fact.when")}</dt>
-                <dd className="font-semibold">{card.when}</dd>
-                <dt className="text-muted">{t("destination.fact.budget")}</dt>
-                <dd className="font-semibold">{card.budget}</dd>
-                <dt className="text-muted">{t("destination.fact.weeks")}</dt>
-                <dd className="font-semibold">{card.weeks}</dd>
+              <p className={styles.summary}>{card.summary}</p>
+              <dl className={styles.facts}>
+                <dt className="muted">{t("destination.fact.when")}</dt>
+                <dd>{card.when}</dd>
+                <dt className="muted">{t("destination.fact.budget")}</dt>
+                <dd>{card.budget}</dd>
+                <dt className="muted">{t("destination.fact.weeks")}</dt>
+                <dd>{card.weeks}</dd>
               </dl>
             </div>
           </li>
         ))}
       </ul>
-      <Link to={`/${locale}/quiz`} className="button mt-8">
+      <Link to={`/${locale}/quiz`} className={`button ${styles.quiz}`}>
         {t("destination.list.quiz")}
       </Link>
     </div>

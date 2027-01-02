@@ -1,4 +1,4 @@
-import type { Destination } from "~/destinations/schema";
+import type { Destination } from "~/destinations/destination.types";
 
 /** Een plek is uniek binnen een bestemming, dus we bewaren ze samen: "colombia/jardin". */
 export function placeKey(destinationId: string, placeId: string): string {
