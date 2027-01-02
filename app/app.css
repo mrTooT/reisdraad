@@ -56,9 +56,44 @@ body {
     font-weight: 600;
     text-align: center;
   }
-  .button:hover {
-    background: var(--color-sun);
+  @media (hover: hover) {
+    .button:hover {
+      background: var(--color-sun);
+      color: var(--color-ink);
+    }
+  }
+  .button-light {
+    background: var(--color-surface);
     color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .button-light:hover {
+      background: var(--color-deep);
+      color: var(--color-surface);
+    }
+  }
+  /* De verrassingstip: een stukje kaart met een speld. */
+  .tip {
+    position: relative;
+    padding: 1.25rem 1rem 1rem;
+    border: 2.5px solid var(--color-ink);
+    border-radius: 0.5rem;
+    background: var(--color-sun);
+  }
+  .tip h3 {
+    padding-right: 2.5rem;
+  }
+  .tip::before {
+    content: "";
+    position: absolute;
+    top: -0.9rem;
+    right: 1.1rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2.5px solid var(--color-ink);
+    border-radius: 50% 50% 50% 0;
+    background: radial-gradient(circle, var(--color-surface) 0 26%, var(--color-coral) 28%);
+    transform: rotate(-45deg);
   }
   .stamp {
     padding: 0.125rem 0.625rem;

@@ -1,6 +1,7 @@
 import type { Ref } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { WhyUs } from "./why-us";
 import { Scene } from "~/components/scene";
 import { destinationsPath } from "~/destinations/paths";
 import type { Locale } from "~/i18n/config";
@@ -22,9 +23,22 @@ export function toResult({ destination, ...match }: Match, locale: Locale) {
     pros: match.pros,
     cons: match.cons,
     minimumWeeks: destination.weeks.minimum,
-    regions: formatList(regions.map(({ name }) => name[locale]), locale),
-    months: formatList(match.months.map((month) => formatMonth(month, locale)), locale),
-    place: { name: place.name[locale], why: place.why[locale] },
+    regions: formatList(
+      regions.map(({ name }) => name[locale]),
+      locale,
+    ),
+    months: formatList(
+      match.months.map((month) => formatMonth(month, locale)),
+      locale,
+    ),
+    strong: match.strong,
+    weak: match.weak,
+    place: {
+      name: place.name[locale],
+      why: place.why[locale],
+      // Zo staat deze plek op de landenpagina vooraan en is de speld groter.
+      path: `${destinationsPath(locale, destination.slug[locale])}?place=${place.id}#places`,
+    },
     downside: destination.downsides[0]!.text[locale],
   };
 }
@@ -32,7 +46,12 @@ export function toResult({ destination, ...match }: Match, locale: Locale) {
 export type Result = ReturnType<typeof toResult>;
 
 export function Results({ results, ref }: { results: Result[]; ref: Ref<HTMLHeadingElement> }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const wishes = (ids: Result["strong"]) =>
+    formatList(
+      ids.map((id) => t(`quiz.result.wish.${id}`)),
+      i18n.language as Locale,
+    );
 
   return (
     <>
@@ -45,6 +64,14 @@ export function Results({ results, ref }: { results: Result[]; ref: Ref<HTMLHead
           ? t("quiz.result.none")
           : t("quiz.result.title", { count: results.length })}
       </h1>
+      {results.length > 0 && (
+        <p className="mt-3 text-lg">
+          {t("quiz.result.why.teaser")}{" "}
+          <a href="#why" className="font-semibold underline underline-offset-4">
+            {t("quiz.result.why.link")}
+          </a>
+        </p>
+      )}
       {results.length < 3 && <p className="mt-4 text-muted">{t("quiz.result.few")}</p>}
       <ol className="mt-6 grid gap-5">
         {results.map((result) => (
@@ -64,7 +91,9 @@ export function Results({ results, ref }: { results: Result[]; ref: Ref<HTMLHead
                   </li>
                 )}
                 {result.pros.map((pro) => (
-                  <li key={pro}>{t(`quiz.result.pro.${pro}`)}</li>
+                  <li key={pro}>
+                    {t(`quiz.result.pro.${pro}`, { wishes: wishes(result.strong) })}
+                  </li>
                 ))}
               </ul>
               <h3 className="mt-4 font-semibold">{t("quiz.result.against")}</h3>
@@ -74,15 +103,21 @@ export function Results({ results, ref }: { results: Result[]; ref: Ref<HTMLHead
                     {t(`quiz.result.con.${con}`, {
                       count: result.minimumWeeks,
                       months: result.months,
+                      wishes: wishes(result.weak),
                     })}
                   </li>
                 ))}
                 <li>{result.downside}</li>
               </ul>
-              <h3 className="mt-4 font-semibold">
-                {t("quiz.result.place", { place: result.place.name })}
-              </h3>
-              <p className="mt-1">{result.place.why}</p>
+              <section className="tip mt-5">
+                <h3 className="display text-2xl">
+                  {t("quiz.result.place", { place: result.place.name })}
+                </h3>
+                <p className="mt-1.5">{result.place.why}</p>
+                <Link to={result.place.path} className="button button-light mt-3 w-full">
+                  {t("quiz.result.placeCta", { place: result.place.name })}
+                </Link>
+              </section>
               <Link to={result.path} className="button mt-5 w-full">
                 {t("quiz.result.more", { name: result.name })}
               </Link>
@@ -90,6 +125,7 @@ export function Results({ results, ref }: { results: Result[]; ref: Ref<HTMLHead
           </li>
         ))}
       </ol>
+      {results.length > 0 && <WhyUs />}
     </>
   );
 }

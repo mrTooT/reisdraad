@@ -10,6 +10,8 @@ Als reiziger wil ik een korte lijst met uitleg, zodat ik echt kan kiezen.
 - [ ] De uitleg noemt welke gebieden in de gekozen maand goed zijn en welke niet
 - [ ] Is de reis korter dan de minimale duur van een bestemming, dan staat dat er duidelijk bij
 - [ ] Past er niets goed, dan zegt de app dat eerlijk en kun je je antwoorden aanpassen
+- [ ] Elke bestemming heeft een verrassingstip met een knop naar die plek op de kaart
+- [ ] Onder de uitkomst staat waarom je met deze app kiest. Elke reden klopt met hoe de app nu werkt
 - [ ] De score is een pure functie met unittests en gebruikt geen AI en geen commissie
 - [ ] Alle teksten staan in alle taalbestanden
 - [ ] `npm run check` slaagt

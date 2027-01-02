@@ -1,5 +1,5 @@
 import type { Destination, MonthReason } from "~/destinations/schema";
-import { any, type Answers } from "./questions";
+import { any, type Answers, type Focus } from "./questions";
 
 const climates: Record<"snow" | "sun" | "mild", readonly MonthReason[]> = {
   snow: ["snow"],
@@ -10,12 +10,14 @@ const paces = {
   active: ["hiking", "winterSports", "wildlife"],
   relaxed: ["beach", "food", "art"],
 } as const;
-const focuses = {
+const focuses: Record<Focus, readonly string[]> = {
   food: ["food"],
-  nature: ["nature", "wildlife"],
-  culture: ["culture", "art", "cities"],
+  nature: ["nature"],
+  wildlife: ["wildlife"],
+  culture: ["culture", "art"],
+  cities: ["cities"],
   beach: ["beach"],
-} as const;
+};
 
 /** Gemiddelde dag in dollars, waarbij smart.to het gemiddelde uit de bron is. */
 const budgetLimits = { low: 80, middle: 160, high: Infinity };
@@ -32,11 +34,21 @@ export interface Match {
   months: number[];
   pros: ("focus" | "pace" | "budget" | "weeks")[];
   cons: ("weather" | "focus" | "budget" | "weeks")[];
+  /** Wat je belangrijk vindt: waar dit land sterk in is, en waarin minder. */
+  strong: Focus[];
+  weak: Focus[];
 }
 
 /** Geeft null als het gevraagde weer er in geen enkele maand is, zoals sneeuw in Vietnam. */
 export function scoreDestination(destination: Destination, answers: Answers): Match | null {
-  const { climate = any, pace = any, focus = any, budget = any, month = any, weeks = any } = answers;
+  const {
+    climate = any,
+    pace = any,
+    focus = any,
+    budget = any,
+    month = any,
+    weeks = any,
+  } = answers;
   const pros: Match["pros"] = [];
   const cons: Match["cons"] = [];
   let points = 0;
@@ -70,12 +82,15 @@ export function scoreDestination(destination: Destination, answers: Answers): Ma
 
   const has = (wanted: readonly string[]) =>
     destination.interests.some((interest) => wanted.includes(interest));
-  if (focus !== any) {
-    possible += 2;
-    if (has(focuses[focus])) {
-      points += 2;
-      pros.push("focus");
-    } else cons.push("focus");
+  const wishes = focus === any ? [] : focus;
+  const strong = wishes.filter((wish) => has(focuses[wish]));
+  const weak = wishes.filter((wish) => !strong.includes(wish));
+  if (wishes.length > 0) {
+    // Meer wensen maken dit niet zwaarder dan het weer: het telt naar verhouding.
+    possible += 3;
+    points += (3 * strong.length) / wishes.length;
+    if (strong.length > 0) pros.push("focus");
+    if (weak.length > 0) cons.push("focus");
   }
   if (pace !== any) {
     possible += 1;
@@ -103,11 +118,17 @@ export function scoreDestination(destination: Destination, answers: Answers): Ma
   return {
     destination,
     score,
-    fit: cons.length === 0 ? "great" : "partly",
+    // Wie veel aanvinkt, krijgt zelden alles. Mist er minder dan de helft, dan past het nog goed.
+    fit:
+      cons.every((con) => con === "focus") && weak.length * 2 < Math.max(wishes.length, 1)
+        ? "great"
+        : "partly",
     regionIds: regions.map(({ id }) => id),
     months: months.map((index) => index + 1),
     pros,
     cons,
+    strong,
+    weak,
   };
 }
 

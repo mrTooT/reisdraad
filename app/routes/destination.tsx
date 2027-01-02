@@ -19,7 +19,12 @@ export function loader({ params, request }: Route.LoaderArgs) {
       : undefined;
   if (!isLocale(locale) || !destination) throw data(null, { status: 404 });
   const i18n = createI18n(locale);
-  const detail = toDetail(destination, locale, i18n);
+  const detail = toDetail(
+    destination,
+    locale,
+    i18n,
+    new URL(request.url).searchParams.get("place"),
+  );
   return {
     locale,
     detail,
@@ -29,10 +34,7 @@ export function loader({ params, request }: Route.LoaderArgs) {
 
 export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) return [];
-  return [
-    { title: loaderData.title },
-    { name: "description", content: loaderData.detail.summary },
-  ];
+  return [{ title: loaderData.title }, { name: "description", content: loaderData.detail.summary }];
 }
 
 export default function DestinationPage({ loaderData }: Route.ComponentProps) {
@@ -40,8 +42,18 @@ export default function DestinationPage({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
   const facts = [
     { key: "when", value: detail.when, note: detail.whenNote, sources: detail.factSources.when },
-    { key: "budget", value: detail.budget, note: detail.budgetNote, sources: detail.factSources.budget },
-    { key: "weeks", value: detail.weeks, note: detail.weeksNote, sources: detail.factSources.weeks },
+    {
+      key: "budget",
+      value: detail.budget,
+      note: detail.budgetNote,
+      sources: detail.factSources.budget,
+    },
+    {
+      key: "weeks",
+      value: detail.weeks,
+      note: detail.weeksNote,
+      sources: detail.factSources.weeks,
+    },
   ] as const;
 
   return (
@@ -63,7 +75,6 @@ export default function DestinationPage({ loaderData }: Route.ComponentProps) {
         </header>
       </div>
       <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-
         <dl className="frame mt-6 grid divide-y-[2.5px] divide-ink sm:grid-cols-3 sm:divide-x-[2.5px] sm:divide-y-0">
           {facts.map(({ key, value, note, sources }) => (
             <div key={key} className="p-4">
@@ -86,8 +97,11 @@ export default function DestinationPage({ loaderData }: Route.ComponentProps) {
           <p className="mt-1">{detail.notFor}</p>
         </section>
 
-        <section className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-start" aria-labelledby="places">
-          <h2 id="places" className="display text-4xl sm:text-5xl lg:col-span-2">
+        <section
+          className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-start"
+          aria-labelledby="places"
+        >
+          <h2 id="places" className="display scroll-mt-4 text-4xl sm:text-5xl lg:col-span-2">
             {t("destination.placesTitle")}
           </h2>
           <div className="frame overflow-hidden">
@@ -105,7 +119,7 @@ export default function DestinationPage({ loaderData }: Route.ComponentProps) {
           </div>
           <ul className="grid gap-4">
             {detail.places.map((place) => (
-              <li key={place.id} className="frame p-4">
+              <li key={place.id} className={`frame p-4 ${place.highlighted ? "bg-sun" : ""}`}>
                 <h3 className="display text-3xl">{place.name}</h3>
                 <p className="text-muted">{place.region}</p>
                 <p className="mt-2">

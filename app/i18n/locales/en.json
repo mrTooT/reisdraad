@@ -119,10 +119,15 @@
       "relaxed": "Hammock, book, no plans"
     },
     "focus": {
-      "question": "What makes you happiest?",
-      "food": "Food, from street stalls to stars",
-      "nature": "Nature and wildlife",
-      "culture": "Culture and cities",
+      "question": "What matters to you on a trip?",
+      "hint": "Pick everything that matters to you.",
+      "none": "Pick at least one, or tap \"I don't mind\".",
+      "next": "Continue",
+      "food": "Good food",
+      "nature": "Nature",
+      "wildlife": "Wildlife",
+      "culture": "Culture",
+      "cities": "Cities",
       "beach": "Beach and sea"
     },
     "budget": {
@@ -152,7 +157,7 @@
       },
       "weather": "The right weather in {{regions}}. Good months: {{months}}.",
       "pro": {
-        "focus": "Strong on what makes you happy",
+        "focus": "Strong on {{wishes}}",
         "pace": "Suits your pace",
         "budget": "Suits how you like to travel",
         "weeks": "You have enough time for it"
@@ -160,13 +165,43 @@
       "against": "Good to know",
       "con": {
         "weather": "Not in the month you picked, but good in {{months}}",
-        "focus": "Not the strongest place for what makes you happy",
+        "focus": "Less strong on {{wishes}}",
         "budget": "More expensive than you want",
         "weeks_one": "You need at least {{count}} week",
         "weeks_other": "You need at least {{count}} weeks"
       },
-      "place": "Lesser known: {{place}}",
-      "more": "View {{name}}"
+      "place": "Surprise tip: {{place}}",
+      "more": "View {{name}}",
+      "wish": {
+        "food": "food",
+        "nature": "nature",
+        "wildlife": "wildlife",
+        "culture": "culture",
+        "cities": "cities",
+        "beach": "beaches"
+      },
+      "placeCta": "See {{place}} on the map",
+      "why": {
+        "teaser": "Chosen from your answers, downsides included.",
+        "link": "Why {{brand}}?",
+        "title": "Why choose with {{brand}}?",
+        "answers": {
+          "title": "Only your answers count",
+          "text": "The order comes from what you tell us. Commission plays no part."
+        },
+        "downsides": {
+          "title": "We also tell you what disappoints",
+          "text": "For every country you read what speaks against it, before you book a ticket."
+        },
+        "sources": {
+          "title": "You can check everything",
+          "text": "Facts come with their source and the day we checked it."
+        },
+        "places": {
+          "title": "Beyond the usual route",
+          "text": "Every country comes with at least three lesser-known places."
+        }
+      }
     }
   },
   "error": {

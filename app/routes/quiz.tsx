@@ -6,7 +6,14 @@ import { defaultLocale, isLocale, localeFromPath } from "~/i18n/config";
 import { createI18n } from "~/i18n/create-i18n";
 import { formatMonth } from "~/i18n/format";
 import { Landscape } from "~/quiz/landscape";
-import { any, answersUntil, currentStep, questions, readAnswers } from "~/quiz/questions";
+import {
+  any,
+  answerEntries,
+  answersUntil,
+  currentStep,
+  questions,
+  readAnswers,
+} from "~/quiz/questions";
 import { Results, toResult } from "~/quiz/results";
 import { findMatches } from "~/quiz/score";
 import "~/quiz/quiz.css";
@@ -14,13 +21,17 @@ import type { Route } from "./+types/quiz";
 
 export function loader({ params, request }: Route.LoaderArgs) {
   const locale = isLocale(params.locale) ? params.locale : defaultLocale;
-  const answers = readAnswers(new URL(request.url).searchParams);
+  const { searchParams } = new URL(request.url);
+  const answers = readAnswers(searchParams);
   const step = currentStep(answers);
   const results =
     step === questions.length
       ? findMatches(destinations, answers).map((match) => toResult(match, locale))
       : null;
-  return { locale, answers, step, results };
+  // Op "Verder" getikt zonder iets te kiezen: dan blijft de vraag staan, met uitleg.
+  const nothingChosen =
+    questions[step]?.multiple === true && searchParams.get("next") === questions[step].id;
+  return { locale, answers, step, results, nothingChosen };
 }
 
 export function meta({ location }: Route.MetaArgs) {
@@ -32,7 +43,7 @@ export function meta({ location }: Route.MetaArgs) {
 }
 
 export default function Quiz({ loaderData }: Route.ComponentProps) {
-  const { locale, answers, step, results } = loaderData;
+  const { locale, answers, step, results, nothingChosen } = loaderData;
   const { t } = useTranslation();
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(step);
@@ -45,7 +56,9 @@ export default function Quiz({ loaderData }: Route.ComponentProps) {
 
   const question = questions[step];
   const optionLabel = (value: string) =>
-    question?.id === "month" ? formatMonth(Number(value), locale) : t(`quiz.${question?.id}.${value}`);
+    question?.id === "month"
+      ? formatMonth(Number(value), locale)
+      : t(`quiz.${question?.id}.${value}`);
 
   return (
     <div className="quiz" data-results={results !== null || undefined}>
@@ -56,7 +69,10 @@ export default function Quiz({ loaderData }: Route.ComponentProps) {
             <>
               <ol aria-hidden className="trail">
                 {questions.map(({ id }, index) => (
-                  <li key={id} data-state={index < step ? "done" : index === step ? "now" : "next"} />
+                  <li
+                    key={id}
+                    data-state={index < step ? "done" : index === step ? "now" : "next"}
+                  />
                 ))}
               </ol>
               <p className="mt-3 text-muted">
@@ -70,20 +86,46 @@ export default function Quiz({ loaderData }: Route.ComponentProps) {
                 {t(`quiz.${question.id}.question`)}
               </h1>
               <Form method="get" preventScrollReset className="mt-5">
-                {Object.entries(answers).map(([name, value]) => (
-                  <input key={name} type="hidden" name={name} value={value} />
+                {answerEntries(answers).map(([name, value]) => (
+                  <input key={`${name}-${value}`} type="hidden" name={name} value={value} />
                 ))}
-                <div
-                  className={
-                    question.id === "month" ? "grid grid-cols-2 gap-3 sm:grid-cols-3" : "grid gap-3"
-                  }
-                >
-                  {question.options.map((value) => (
-                    <button key={value} name={question.id} value={value} className="quiz-option">
-                      {optionLabel(value)}
+                {question.multiple ? (
+                  <fieldset aria-describedby="focus-hint">
+                    <legend className="sr-only">{t(`quiz.${question.id}.question`)}</legend>
+                    <p id="focus-hint" role={nothingChosen ? "alert" : undefined} className="mb-3">
+                      {nothingChosen ? (
+                        <strong>{t("quiz.focus.none")}</strong>
+                      ) : (
+                        t("quiz.focus.hint")
+                      )}
+                    </p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {question.options.map((value) => (
+                        <label key={value} className="quiz-option quiz-check">
+                          <input type="checkbox" name={question.id} value={value} />
+                          {optionLabel(value)}
+                        </label>
+                      ))}
+                    </div>
+                    <button name="next" value={question.id} className="button mt-4 w-full">
+                      {t("quiz.focus.next")}
                     </button>
-                  ))}
-                </div>
+                  </fieldset>
+                ) : (
+                  <div
+                    className={
+                      question.id === "month"
+                        ? "grid grid-cols-2 gap-3 sm:grid-cols-3"
+                        : "grid gap-3"
+                    }
+                  >
+                    {question.options.map((value) => (
+                      <button key={value} name={question.id} value={value} className="quiz-option">
+                        {optionLabel(value)}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <button
                   name={question.id}
                   value={any}

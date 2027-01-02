@@ -17,6 +17,17 @@ describe("antwoorden in de URL", () => {
     expect(read("climate=sun&focus=food")).toEqual({ climate: "sun" });
     expect(read("climate=<script>&pace=active")).toEqual({});
   });
+  it("leest meerdere wensen, in vaste volgorde en zonder dubbele", () => {
+    const start = "climate=any&pace=any";
+    expect(read(`${start}&focus=beach&focus=food&focus=food`).focus).toEqual(["food", "beach"]);
+    expect(read(`${start}&focus=food&focus=any`).focus).toBe("any");
+    expect(read(`${start}&focus=food&focus=onzin`).focus).toBeUndefined();
+    expect(read(`${start}&next=focus`).focus).toBeUndefined();
+  });
+  it("bewaart meerdere wensen bij teruggaan", () => {
+    const answers = read("climate=any&pace=any&focus=food&focus=beach&budget=low");
+    expect(answersUntil(answers, 3)).toBe("?climate=any&pace=any&focus=food&focus=beach");
+  });
   it("kan een vraag terug", () => {
     expect(answersUntil(read("climate=sun&pace=any"), 1)).toBe("?climate=sun");
     expect(answersUntil(read("climate=sun"), 0)).toBe("");
@@ -29,11 +40,37 @@ describe("uitkomst", () => {
   });
   it("stuurt sneeuw in februari naar Hokkaido", () => {
     const [first] = all("climate=snow&pace=active&focus=nature&budget=high&month=2&weeks=3");
-    expect(first).toMatchObject({ destination: { id: "japan" }, fit: "great", regionIds: ["hokkaido"] });
+    expect(first).toMatchObject({
+      destination: { id: "japan" },
+      fit: "great",
+      regionIds: ["hokkaido"],
+    });
   });
   it("zet Japan niet bovenaan voor een voordelige strandvakantie in de zon", () => {
     const matches = all("climate=sun&pace=relaxed&focus=beach&budget=low&month=3&weeks=4");
-    expect(matches.slice(0, 2).map(({ destination }) => destination.id).sort()).toEqual(["colombia", "vietnam"]);
+    expect(
+      matches
+        .slice(0, 2)
+        .map(({ destination }) => destination.id)
+        .sort(),
+    ).toEqual(["colombia", "vietnam"]);
+  });
+  it("zegt per wens of een land er sterk in is", () => {
+    const matches = all(
+      "climate=any&pace=any&focus=food&focus=wildlife&focus=nature&budget=any&month=any&weeks=any",
+    );
+    const byId = Object.fromEntries(matches.map((match) => [match.destination.id, match]));
+    expect(byId.vietnam).toMatchObject({
+      strong: ["food", "nature"],
+      weak: ["wildlife"],
+      fit: "great",
+    });
+    expect(byId.colombia).toMatchObject({ strong: ["nature", "wildlife"], weak: ["food"] });
+  });
+  it("noemt een land niet goed passend als je enige wens er niet is", () => {
+    const matches = all("climate=any&pace=any&focus=wildlife&budget=any&month=any&weeks=any");
+    expect(matches[0]).toMatchObject({ destination: { id: "colombia" }, fit: "great" });
+    for (const { fit } of matches.slice(1)) expect(fit).toBe("partly");
   });
   it("waarschuwt als de reis te kort is", () => {
     const vietnam = all("climate=sun&pace=any&focus=food&budget=low&month=3&weeks=2").find(
@@ -67,7 +104,8 @@ describe("teksten", () => {
       for (const { id, options } of questions) {
         const texts: Record<string, string> = translation.quiz[id];
         expect(texts.question).toBeTruthy();
-        if (id !== "month") for (const option of options) expect(texts[option], option).toBeTruthy();
+        if (id !== "month")
+          for (const option of options) expect(texts[option], option).toBeTruthy();
       }
     });
   }

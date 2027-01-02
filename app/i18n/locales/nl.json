@@ -119,10 +119,15 @@
       "relaxed": "Hangmat, boek, niks moet"
     },
     "focus": {
-      "question": "Waar word je het blijst van?",
-      "food": "Eten, van streetfood tot sterren",
-      "nature": "Natuur en dieren",
-      "culture": "Cultuur en steden",
+      "question": "Wat vind je belangrijk op reis?",
+      "hint": "Kies alles wat je belangrijk vindt.",
+      "none": "Kies er minstens één, of tik op \"Maakt niet uit\".",
+      "next": "Verder",
+      "food": "Lekker eten",
+      "nature": "Natuur",
+      "wildlife": "Dieren in het wild",
+      "culture": "Cultuur",
+      "cities": "Steden",
       "beach": "Strand en zee"
     },
     "budget": {
@@ -152,7 +157,7 @@
       },
       "weather": "Het juiste weer in {{regions}}. Goede maanden: {{months}}.",
       "pro": {
-        "focus": "Sterk in waar jij blij van wordt",
+        "focus": "Sterk in {{wishes}}",
         "pace": "Past bij jouw tempo",
         "budget": "Past bij hoe je wilt reizen",
         "weeks": "Je hebt er genoeg tijd voor"
@@ -160,13 +165,43 @@
       "against": "Goed om te weten",
       "con": {
         "weather": "Niet in de maand die je koos, wel in {{months}}",
-        "focus": "Niet de sterkste plek voor waar jij blij van wordt",
+        "focus": "Minder sterk in {{wishes}}",
         "budget": "Duurder dan je zoekt",
         "weeks_one": "Je hebt er minstens {{count}} week voor nodig",
         "weeks_other": "Je hebt er minstens {{count}} weken voor nodig"
       },
-      "place": "Minder bekend: {{place}}",
-      "more": "Bekijk {{name}}"
+      "place": "Verrassingstip: {{place}}",
+      "more": "Bekijk {{name}}",
+      "wish": {
+        "food": "eten",
+        "nature": "natuur",
+        "wildlife": "dieren in het wild",
+        "culture": "cultuur",
+        "cities": "steden",
+        "beach": "strand"
+      },
+      "placeCta": "Bekijk {{place}} op de kaart",
+      "why": {
+        "teaser": "Gekozen op jouw antwoorden, met de nadelen erbij.",
+        "link": "Waarom {{brand}}?",
+        "title": "Waarom kiezen met {{brand}}?",
+        "answers": {
+          "title": "Alleen jouw antwoorden tellen",
+          "text": "De volgorde komt uit wat jij invult. Commissie speelt geen rol."
+        },
+        "downsides": {
+          "title": "We zeggen ook wat tegenvalt",
+          "text": "Bij elk land lees je wat ertegen pleit, voordat je een ticket boekt."
+        },
+        "sources": {
+          "title": "Je kunt alles nakijken",
+          "text": "Bij de feiten staat de bron, met de dag waarop we die hebben gecontroleerd."
+        },
+        "places": {
+          "title": "Verder dan de bekende route",
+          "text": "Bij elk land vind je minstens drie plekken die minder bekend zijn."
+        }
+      }
     }
   },
   "error": {

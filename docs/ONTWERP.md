@@ -48,3 +48,4 @@ We gebruiken voorbeelden voor richting. We nemen geen vormgeving, teksten of fot
 | 02-01-2027 | Stijl: beeld en kleuren van "Ochtendmist", informatie en striplijnen van "Wandelkaart" | Keuze van mrTooT na zeven duels. Finalist was Wandelkaart, halve finale Reisblad en Lampionnen |
 | 02-01-2027 | De app begint bij wat voor reis je zoekt, een land is de uitkomst | mrTooT: eerst bepalen wat iemand wil |
 | 02-01-2027 | Eerst web, later iOS en Android | Web is te delen met een link. Een app wordt pas nuttig bij Onderweg, met offline en meldingen |
+| 02-01-2027 | "Waarom kiezen met Reisdraad" belooft dat commissie de volgorde niet bepaalt | Verandert het verdienmodel dat, dan moet eerst deze tekst weg |

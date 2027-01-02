@@ -52,12 +52,38 @@
   cursor: pointer;
   transition: background-color 150ms;
 }
-.quiz-option:hover {
-  background: var(--color-sun);
+/* Op een telefoon blijft hover hangen na een tik, dan lijkt de volgende vraag al beantwoord. */
+@media (hover: hover) {
+  .quiz-option:hover {
+    background: var(--color-sun);
+  }
 }
 .quiz-option:active {
   background: var(--color-ink);
   color: var(--color-surface);
+}
+
+.quiz-check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.75rem;
+  line-height: 1.15;
+}
+.quiz-check input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  accent-color: var(--color-deep);
+}
+.quiz-check:has(:checked),
+.quiz-check:active {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+.quiz-check:has(:focus-visible) {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 3px;
 }
 
 /* De route door de quiz: een stip per vraag, een vlag aan het eind. */
