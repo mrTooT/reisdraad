@@ -1,0 +1,274 @@
+/* Bovenaan: beeld en naam */
+.hero {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.scene {
+  width: 100%;
+  height: 16rem;
+  border-block: var(--line);
+}
+.intro {
+  padding: 1.25rem 1.25rem 0;
+}
+.name {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+.summary {
+  max-width: 40ch;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* Algemeen */
+.content {
+  padding-bottom: 4rem;
+}
+.section {
+  margin-top: 3rem;
+}
+.heading {
+  font-size: 2.25rem;
+  line-height: 1.11;
+  scroll-margin-top: 1rem;
+}
+.smallHeading {
+  font-size: 1.5rem;
+  line-height: 1.333;
+}
+.note {
+  margin-top: 0.25rem;
+}
+
+/* Feiten in een oogopslag */
+.facts {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.fact {
+  padding: 1rem;
+}
+.fact + .fact {
+  border-top: var(--line);
+}
+.factValue {
+  display: block;
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+.factNote {
+  display: block;
+  margin-top: 0.25rem;
+}
+.notFor {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--color-sun);
+}
+
+/* Minder bekende plekken */
+.places {
+  display: grid;
+  gap: 1.5rem;
+}
+.map {
+  overflow: hidden;
+}
+.placeList {
+  display: grid;
+  gap: 1rem;
+}
+.place {
+  padding: 1rem;
+}
+.place[data-highlighted] {
+  background: var(--color-sun);
+}
+.placeName {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+.placeWhy {
+  margin-top: 0.5rem;
+}
+
+/* Weer per gebied */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+}
+.legendItem {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+.regions {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.region {
+  padding: 1rem;
+}
+
+/* Twaalf maanden: hoogte en vulling tonen het oordeel, niet alleen de kleur. */
+.months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 0.75rem;
+}
+.monthBar {
+  display: flex;
+  align-items: end;
+  height: 2.75rem;
+}
+.monthBar::before {
+  content: "";
+  width: 100%;
+  border: 2px solid var(--color-ink);
+  border-radius: 2px;
+}
+.monthBar[data-rating="good"]::before {
+  height: 100%;
+  background: var(--color-coral);
+}
+.monthBar[data-rating="mixed"]::before {
+  height: 55%;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-sun) 0 4px,
+    var(--color-surface) 4px 7px
+  );
+}
+.monthBar[data-rating="poor"]::before {
+  height: 18%;
+  background: var(--color-surface);
+}
+.monthBar.legendBar {
+  width: 1rem;
+  height: 1.5rem;
+}
+.monthInitial {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.429;
+  text-align: center;
+}
+.why {
+  margin-top: 0.5rem;
+}
+.whyToggle {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.reasons {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* Nadelen */
+.downsides {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 65ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.556;
+}
+
+/* Bronnen */
+.sources {
+  padding-top: 1.5rem;
+  border-top: var(--line);
+}
+.sourcesTitle {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+.sourceList {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+.source {
+  padding-left: 0.25rem;
+  scroll-margin-top: 1.5rem;
+}
+.checked {
+  display: block;
+}
+.sourceLinks {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.429;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sourceLink {
+  padding: 0.5rem 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (min-width: 40rem) {
+  .scene {
+    height: 24rem;
+  }
+  .intro {
+    padding-inline: 2rem;
+  }
+  .name {
+    font-size: 6rem;
+  }
+  .heading {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fact + .fact {
+    border-top: 0;
+    border-left: var(--line);
+  }
+}
+@media (min-width: 64rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1rem 2rem 0;
+  }
+  /* In de code staat het beeld eerst, op een groot scherm rechts. */
+  .scene {
+    order: 1;
+    border: var(--line);
+    border-radius: var(--radius);
+  }
+  .intro {
+    padding: 0;
+  }
+  .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .places .heading {
+    grid-column: 1 / -1;
+  }
+  .regions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}

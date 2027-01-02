@@ -3,11 +3,15 @@
     "title": "{{brand}} | Plan your long trip",
     "description": "Pick a destination, shape your route day by day and keep everything at hand on the road."
   },
-  "nav": { "skip": "Skip to content" },
+  "nav": {
+    "skip": "Skip to content",
+    "destinations": "Destinations"
+  },
   "home": {
     "title": "Weeks away, without thirty open tabs",
     "intro": "{{brand}} helps you pick a destination, builds a route you can rearrange and shows you what today holds while you travel.",
-    "status": "We are still building. This is what a day on the road could look like."
+    "status": "Six questions, about a minute. No account needed.",
+    "cta": "Find out where to go"
   },
   "today": {
     "label": "Example of a travel day",
@@ -21,6 +25,184 @@
     "travel": "Train to Ninh Binh, about 2.5 hours",
     "do": "Climb the steps at Hang Mua in the late afternoon",
     "sleep": "Homestay in Tam Coc, 3 nights"
+  },
+  "destination": {
+    "rating": {
+      "good": "Good",
+      "mixed": "Possible",
+      "poor": "Better not"
+    },
+    "monthReason": {
+      "afternoonShowers": "Afternoon showers",
+      "autumnColours": "Autumn colours and mild weather",
+      "beachWeather": "Sunny and warm",
+      "blossom": "Blossom and mild weather",
+      "changeable": "Changeable",
+      "coldAndMisty": "Cold and misty in the mountains",
+      "coldAndSunny": "Cold, dry and sunny",
+      "coolAndDry": "Cool and dry",
+      "coolForBeach": "Mild, but cool for the beach",
+      "drySeason": "Dry season",
+      "floodRisk": "Heavy rain and risk of flooding",
+      "heavyRain": "Heavy rain",
+      "highWater": "More rain, high water for boat trips",
+      "hotAndHumid": "Hot and humid",
+      "lessRain": "Less rain",
+      "lowWater": "Low water, good for hiking",
+      "mild": "Pleasant weather",
+      "mildSummer": "Mild summer",
+      "rainySeason": "Rainy season",
+      "snow": "Snow and cold",
+      "typhoons": "Risk of typhoons",
+      "mildAndDry": "Mild and dry"
+    },
+    "interest": {
+      "art": "Art",
+      "beach": "Beach",
+      "cities": "Cities",
+      "culture": "Culture",
+      "food": "Food",
+      "hiking": "Hiking",
+      "nature": "Nature",
+      "wildlife": "Wildlife",
+      "winterSports": "Winter sports"
+    },
+    "list": {
+      "title": "Three countries, honestly researched",
+      "metaTitle": "Destinations | {{brand}}",
+      "intro": "For each country: when to go, what it costs and what speaks against it.",
+      "quiz": "No idea yet? Answer six questions"
+    },
+    "metaTitle": "{{name}}: best months, budget and tips | {{brand}}",
+    "back": "All destinations",
+    "range": "{{from}} to {{to}}",
+    "fact": {
+      "when": "Best time",
+      "budget": "Per day",
+      "weeks": "Allow",
+      "notFor": "Not for you?"
+    },
+    "goodEverywhere": "Good weather everywhere",
+    "goodIn": "Good weather in {{good}} of {{total}} regions",
+    "budgetSmart": "{{from}} to {{to}}",
+    "budgetNote": "Per person, without flights. Travelling in comfort costs {{from}} to {{to}}.",
+    "weeksIdeal": "{{from}} to {{to}} weeks",
+    "weeksMinimum_one": "At least {{count}} week",
+    "weeksMinimum_other": "At least {{count}} weeks",
+    "placesTitle": "Lesser known, well worth it",
+    "mapLabel": "Map of {{name}} showing {{places}}",
+    "monthsTitle": "Where is it good, and when?",
+    "monthsWhy": "Why, month by month",
+    "downsidesTitle": "What speaks against it",
+    "sourcesTitle": "Where this comes from",
+    "sourcesNote": "The monthly ratings are our own judgement, based on these sources.",
+    "checked": "checked on {{date}}",
+    "monthText": "{{month}}: {{rating}}. {{reason}}.",
+    "sourceNumber": "Source {{number}}"
+  },
+  "quiz": {
+    "metaTitle": "Where will your trip take you? | {{brand}}",
+    "metaDescription": "Answer six questions and see which destinations suit you, downsides included.",
+    "progress": "Question {{current}} of {{total}}",
+    "any": "I don't mind",
+    "back": "Previous question",
+    "restart": "Start again",
+    "climate": {
+      "question": "Snow or sun?",
+      "snow": "Snow under my boots",
+      "sun": "Sun on my face",
+      "mild": "Nice and mild, not too hot"
+    },
+    "pace": {
+      "question": "Active or relaxed?",
+      "active": "Out and about, ideally every day",
+      "relaxed": "Hammock, book, no plans"
+    },
+    "focus": {
+      "question": "What matters to you on a trip?",
+      "hint": "Pick everything that matters to you.",
+      "none": "Pick at least one, or tap \"I don't mind\".",
+      "next": "Continue",
+      "food": "Good food",
+      "nature": "Nature",
+      "wildlife": "Wildlife",
+      "culture": "Culture",
+      "cities": "Cities",
+      "beach": "Beach and sea"
+    },
+    "budget": {
+      "question": "How do you like to travel?",
+      "low": "Smart and affordable",
+      "middle": "Comfortable, within reason",
+      "high": "Happy to spend a bit more"
+    },
+    "month": {
+      "question": "When do you want to go?"
+    },
+    "weeks": {
+      "question": "How long will you be away?",
+      "2": "Two weeks",
+      "3": "Three weeks",
+      "4": "A month",
+      "6": "More than a month"
+    },
+    "result": {
+      "title_one": "This destination suits you",
+      "title_other": "These {{count}} destinations suit you",
+      "none": "We don't have this combination yet",
+      "few": "We have only researched a few destinations so far, and we don't show poor matches. Feel free to change an answer.",
+      "fit": {
+        "great": "A good match",
+        "partly": "A partial match"
+      },
+      "weather": "The right weather in {{regions}}. Good months: {{months}}.",
+      "pro": {
+        "focus": "Strong on {{wishes}}",
+        "pace": "Suits your pace",
+        "budget": "Suits how you like to travel",
+        "weeks": "You have enough time for it"
+      },
+      "against": "Good to know",
+      "con": {
+        "weather": "Not in the month you picked, but good in {{months}}",
+        "focus": "Less strong on {{wishes}}",
+        "budget": "More expensive than you want",
+        "weeks_one": "You need at least {{count}} week",
+        "weeks_other": "You need at least {{count}} weeks"
+      },
+      "place": "Surprise tip: {{place}}",
+      "more": "View {{name}}",
+      "wish": {
+        "food": "food",
+        "nature": "nature",
+        "wildlife": "wildlife",
+        "culture": "culture",
+        "cities": "cities",
+        "beach": "beaches"
+      },
+      "placeCta": "See {{place}} on the map",
+      "why": {
+        "teaser": "Chosen from your answers, downsides included.",
+        "link": "Why {{brand}}?",
+        "title": "Why choose with {{brand}}?",
+        "answers": {
+          "title": "Only your answers count",
+          "text": "The order comes from what you tell us. Commission plays no part."
+        },
+        "downsides": {
+          "title": "We also tell you what disappoints",
+          "text": "For every country you read what speaks against it, before you book a ticket."
+        },
+        "sources": {
+          "title": "You can check everything",
+          "text": "Facts come with their source and the day we checked it."
+        },
+        "places": {
+          "title": "Beyond the usual route",
+          "text": "Every country comes with at least three lesser-known places."
+        }
+      }
+    }
   },
   "error": {
     "notFound": "This page does not exist",

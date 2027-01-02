@@ -3,11 +3,15 @@
     "title": "{{brand}} | Plan je lange reis",
     "description": "Kies een bestemming, maak je route per dag en heb onderweg alles bij de hand."
   },
-  "nav": { "skip": "Naar de inhoud" },
+  "nav": {
+    "skip": "Naar de inhoud",
+    "destinations": "Bestemmingen"
+  },
   "home": {
     "title": "Weken weg, zonder dertig tabbladen open",
     "intro": "{{brand}} helpt je een bestemming te kiezen, maakt een route die je zelf kunt verschuiven en laat onderweg zien wat er vandaag op het programma staat.",
-    "status": "We zijn nog aan het bouwen. Zo kan een reisdag eruitzien."
+    "status": "Zes vragen, ongeveer een minuut. Je hebt geen account nodig.",
+    "cta": "Ontdek waar je heen wilt"
   },
   "today": {
     "label": "Voorbeeld van een reisdag",
@@ -21,6 +25,184 @@
     "travel": "Trein naar Ninh Binh, ongeveer 2,5 uur",
     "do": "Aan het eind van de middag de trappen op bij Hang Mua",
     "sleep": "Homestay in Tam Coc, 3 nachten"
+  },
+  "destination": {
+    "rating": {
+      "good": "Goed",
+      "mixed": "Kan",
+      "poor": "Liever niet"
+    },
+    "monthReason": {
+      "afternoonShowers": "Buien in de middag",
+      "autumnColours": "Herfstkleuren en zacht weer",
+      "beachWeather": "Zonnig en warm",
+      "blossom": "Bloesem en zacht weer",
+      "changeable": "Wisselvallig",
+      "coldAndMisty": "Koud en mistig in de bergen",
+      "coldAndSunny": "Koud, droog en zonnig",
+      "coolAndDry": "Koel en droog",
+      "coolForBeach": "Zacht, maar fris voor het strand",
+      "drySeason": "Droge tijd",
+      "floodRisk": "Veel regen en kans op overstroming",
+      "heavyRain": "Veel regen",
+      "highWater": "Meer regen, hoog water voor boottochten",
+      "hotAndHumid": "Heet en benauwd",
+      "lessRain": "Minder regen",
+      "lowWater": "Laag water, goed om te wandelen",
+      "mild": "Aangenaam weer",
+      "mildSummer": "Milde zomer",
+      "rainySeason": "Regentijd",
+      "snow": "Sneeuw en kou",
+      "typhoons": "Kans op tyfoons",
+      "mildAndDry": "Mild en droog"
+    },
+    "interest": {
+      "art": "Kunst",
+      "beach": "Strand",
+      "cities": "Steden",
+      "culture": "Cultuur",
+      "food": "Eten",
+      "hiking": "Wandelen",
+      "nature": "Natuur",
+      "wildlife": "Dieren in het wild",
+      "winterSports": "Wintersport"
+    },
+    "list": {
+      "title": "Drie landen, eerlijk uitgezocht",
+      "metaTitle": "Bestemmingen | {{brand}}",
+      "intro": "Per land zie je wanneer je moet gaan, wat het kost en wat er tegen pleit.",
+      "quiz": "Nog geen idee? Doe de zes vragen"
+    },
+    "metaTitle": "{{name}}: beste maanden, budget en tips | {{brand}}",
+    "back": "Alle bestemmingen",
+    "range": "{{from}} t/m {{to}}",
+    "fact": {
+      "when": "Beste tijd",
+      "budget": "Per dag",
+      "weeks": "Trek uit",
+      "notFor": "Niets voor jou?"
+    },
+    "goodEverywhere": "Overal goed weer",
+    "goodIn": "Goed weer in {{good}} van de {{total}} gebieden",
+    "budgetSmart": "{{from}} tot {{to}}",
+    "budgetNote": "Per persoon, zonder vlucht. Comfortabel reizen kost {{from}} tot {{to}}.",
+    "weeksIdeal": "{{from}} tot {{to}} weken",
+    "weeksMinimum_one": "Minstens {{count}} week",
+    "weeksMinimum_other": "Minstens {{count}} weken",
+    "placesTitle": "Minder bekend, wel de moeite waard",
+    "mapLabel": "Kaart van {{name}} met {{places}}",
+    "monthsTitle": "Waar is het wanneer goed?",
+    "monthsWhy": "Waarom per maand",
+    "downsidesTitle": "Wat ertegen pleit",
+    "sourcesTitle": "Waar dit vandaan komt",
+    "sourcesNote": "De oordelen per maand zijn onze eigen inschatting op basis van deze bronnen.",
+    "checked": "gecontroleerd op {{date}}",
+    "monthText": "{{month}}: {{rating}}. {{reason}}.",
+    "sourceNumber": "Bron {{number}}"
+  },
+  "quiz": {
+    "metaTitle": "Waar gaat je reis heen? | {{brand}}",
+    "metaDescription": "Beantwoord zes vragen en zie welke bestemmingen bij je passen, met de nadelen erbij.",
+    "progress": "Vraag {{current}} van {{total}}",
+    "any": "Maakt niet uit",
+    "back": "Vorige vraag",
+    "restart": "Opnieuw beginnen",
+    "climate": {
+      "question": "Sneeuw of zon?",
+      "snow": "Sneeuw onder mijn schoenen",
+      "sun": "Zon op mijn gezicht",
+      "mild": "Lekker mild, niet te heet"
+    },
+    "pace": {
+      "question": "Actief of chill?",
+      "active": "Eropuit, het liefst elke dag",
+      "relaxed": "Hangmat, boek, niks moet"
+    },
+    "focus": {
+      "question": "Wat vind je belangrijk op reis?",
+      "hint": "Kies alles wat je belangrijk vindt.",
+      "none": "Kies er minstens één, of tik op \"Maakt niet uit\".",
+      "next": "Verder",
+      "food": "Lekker eten",
+      "nature": "Natuur",
+      "wildlife": "Dieren in het wild",
+      "culture": "Cultuur",
+      "cities": "Steden",
+      "beach": "Strand en zee"
+    },
+    "budget": {
+      "question": "Hoe wil je reizen?",
+      "low": "Slim en voordelig",
+      "middle": "Comfortabel, zonder gek te doen",
+      "high": "Het mag wat kosten"
+    },
+    "month": {
+      "question": "Wanneer wil je weg?"
+    },
+    "weeks": {
+      "question": "Hoe lang ga je?",
+      "2": "Twee weken",
+      "3": "Drie weken",
+      "4": "Een maand",
+      "6": "Langer dan een maand"
+    },
+    "result": {
+      "title_one": "Deze bestemming past bij je",
+      "title_other": "Deze {{count}} bestemmingen passen bij je",
+      "none": "Deze combinatie hebben we nog niet",
+      "few": "We hebben nog maar een paar bestemmingen uitgezocht en laten geen slechte match zien. Pas gerust een antwoord aan.",
+      "fit": {
+        "great": "Past goed bij je",
+        "partly": "Past deels"
+      },
+      "weather": "Het juiste weer in {{regions}}. Goede maanden: {{months}}.",
+      "pro": {
+        "focus": "Sterk in {{wishes}}",
+        "pace": "Past bij jouw tempo",
+        "budget": "Past bij hoe je wilt reizen",
+        "weeks": "Je hebt er genoeg tijd voor"
+      },
+      "against": "Goed om te weten",
+      "con": {
+        "weather": "Niet in de maand die je koos, wel in {{months}}",
+        "focus": "Minder sterk in {{wishes}}",
+        "budget": "Duurder dan je zoekt",
+        "weeks_one": "Je hebt er minstens {{count}} week voor nodig",
+        "weeks_other": "Je hebt er minstens {{count}} weken voor nodig"
+      },
+      "place": "Verrassingstip: {{place}}",
+      "more": "Bekijk {{name}}",
+      "wish": {
+        "food": "eten",
+        "nature": "natuur",
+        "wildlife": "dieren in het wild",
+        "culture": "cultuur",
+        "cities": "steden",
+        "beach": "strand"
+      },
+      "placeCta": "Bekijk {{place}} op de kaart",
+      "why": {
+        "teaser": "Gekozen op jouw antwoorden, met de nadelen erbij.",
+        "link": "Waarom {{brand}}?",
+        "title": "Waarom kiezen met {{brand}}?",
+        "answers": {
+          "title": "Alleen jouw antwoorden tellen",
+          "text": "De volgorde komt uit wat jij invult. Commissie speelt geen rol."
+        },
+        "downsides": {
+          "title": "We zeggen ook wat tegenvalt",
+          "text": "Bij elk land lees je wat ertegen pleit, voordat je een ticket boekt."
+        },
+        "sources": {
+          "title": "Je kunt alles nakijken",
+          "text": "Bij de feiten staat de bron, met de dag waarop we die hebben gecontroleerd."
+        },
+        "places": {
+          "title": "Verder dan de bekende route",
+          "text": "Bij elk land vind je minstens drie plekken die minder bekend zijn."
+        }
+      }
+    }
   },
   "error": {
     "notFound": "Deze pagina bestaat niet",

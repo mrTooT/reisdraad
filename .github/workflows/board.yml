@@ -1,0 +1,31 @@
+name: Start story vanaf bord
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  push:
+    branches: ["story/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: board
+  cancel-in-progress: false
+jobs:
+  board:
+    # Doet niets totdat PROJECT_NUMBER is ingesteld. Leegmaken is ook de uitknop.
+    if: vars.PROJECT_NUMBER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/board.mjs
+        env:
+          PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER }}
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          CLAUDE_FIRE_URL: ${{ secrets.CLAUDE_FIRE_URL }}
+          CLAUDE_FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}

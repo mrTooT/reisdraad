@@ -1,0 +1,10 @@
+/* Volgorde: wat later staat, wint. CSS bij een component wint altijd van deze lagen. */
+@layer reset, base, shared;
+
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "./tokens.css";
+@import "./reset.css" layer(reset);
+@import "./base.css" layer(base);
+@import "./shared.css" layer(shared);

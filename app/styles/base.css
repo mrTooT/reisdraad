@@ -1,0 +1,11 @@
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+:focus-visible {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 3px;
+}
