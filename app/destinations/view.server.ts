@@ -1,10 +1,10 @@
 import type { i18n } from "i18next";
-import type { Locale } from "~/i18n/config";
-import { formatDate, formatList, formatMonth, formatPrice } from "~/i18n/format";
 import { placeKey } from "~/saved/list";
-import { maps } from "./maps";
+import { formatDate, formatList, formatMonth, formatPrice } from "~/i18n/format";
+import { mapLayouts } from "./map-layout";
 import { bestMonths, monthRanges } from "./months";
-import type { Destination } from "./schema";
+import type { Locale } from "~/i18n/config.types";
+import type { Destination } from "./destination.types";
 
 /** Kort, voor een kaartje in een lijst. Alleen wat de pagina nodig heeft, al in de juiste taal. */
 export function toCard(destination: Destination, locale: Locale, { t }: i18n) {
@@ -39,14 +39,13 @@ export function toCard(destination: Destination, locale: Locale, { t }: i18n) {
   };
 }
 
-export type DestinationCard = ReturnType<typeof toCard>;
-
 export function toDetail(
   destination: Destination,
   locale: Locale,
   i18n: i18n,
   highlight: string | null = null,
 ) {
+  const { pins, ...mapSize } = mapLayouts[destination.id]!;
   const sourceIds = Object.keys(destination.sources);
   const numbers = (ids: string[]) => ids.map((id) => sourceIds.indexOf(id) + 1);
   return {
@@ -57,7 +56,7 @@ export function toDetail(
       budget: numbers(destination.dailyBudget.sources),
       weeks: numbers(destination.weeks.sources),
     },
-    map: maps[destination.id]!,
+    mapSize,
     // De plek waar je op tikte staat vooraan.
     places: [...destination.places]
       .sort((a, b) => Number(b.id === highlight) - Number(a.id === highlight))
@@ -65,6 +64,7 @@ export function toDetail(
         id: place.id,
         key: placeKey(destination.id, place.id),
         highlighted: place.id === highlight,
+        pin: pins[place.id]!,
         name: place.name[locale],
         why: place.why[locale],
         region: destination.regions.find(({ id }) => id === place.region)!.name[locale],

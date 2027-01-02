@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" stroke="#12303a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="sky-japan" x2="0" y2="1">
+      <stop stop-color="#8fb9c3"/>
+      <stop offset=".42" stop-color="#f6d6b4"/>
+      <stop offset=".75" stop-color="#f2a27c"/>
+    </linearGradient>
+    <linearGradient id="fog-japan" x2="0" y2="1">
+      <stop stop-color="#f9dcc0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f9dcc0" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="water-japan" x2="0" y2="1">
+      <stop stop-color="#e39a7d"/>
+      <stop offset=".6" stop-color="#4d7a80"/>
+    </linearGradient>
+    <radialGradient id="sun-japan">
+      <stop stop-color="#fff3d6"/>
+      <stop offset="1" stop-color="#ffe2b4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#sky-japan)" stroke="none"/>
+  <circle cx="590" cy="140" r="190" fill="url(#sun-japan)" stroke="none"/>
+  <circle cx="590" cy="140" r="52" fill="#fff3d6"/>
+  <path fill="#7d9a9c" d="M40 330C190 290 280 150 336 78Q362 64 392 78C450 150 540 290 700 330Z"/>
+  <path fill="#5d7d82" stroke="none" d="M384 80C446 152 536 288 690 327H470C470 240 420 160 384 80Z"/>
+  <path fill="#fff8ea" d="M336 78Q362 64 392 78C408 98 424 122 442 146L414 138 396 168 370 136 344 172 322 140 288 146C306 122 322 96 336 78Z"/>
+  <rect y="200" width="800" height="130" fill="url(#fog-japan)" stroke="none"/>
+  <path fill="#4d7a80" d="M-10 330C60 286 130 300 210 330ZM560 330C640 280 730 286 810 318V340H560Z"/>
+  <rect x="-10" y="328" width="820" height="160" fill="url(#water-japan)"/>
+  <path fill="none" stroke="#fff3d6" stroke-width="6" d="M540 352h110M566 370h70M300 356h80M320 374h44"/>
+  <g fill="#e2603f">
+    <path d="M112 206H132V416H112ZM232 206H252V416H232Z"/>
+    <path d="M100 236H264V254H100Z"/>
+    <path fill="#12303a" d="M70 176Q182 200 294 176L288 206Q182 220 76 206Z"/>
+    <path d="M172 206H192V236H172Z"/>
+  </g>
+  <path fill="none" stroke="#fff3d6" stroke-width="5" d="M96 418h52M216 418h52"/>
+  <g transform="translate(650 430)">
+    <path fill="#2f5b4b" d="M0-170L36-112H18L52-58H26L64 0H-64L-26-58H-52L-18-112H-36Z"/>
+    <path fill="#7a4a2b" d="M-8 0H8V30H-8Z"/>
+  </g>
+  <g transform="translate(716 444)">
+    <path fill="#2f5b4b" d="M0-170L36-112H18L52-58H26L64 0H-64L-26-58H-52L-18-112H-36Z"/>
+    <path fill="#7a4a2b" d="M-8 0H8V30H-8Z"/>
+  </g>
+  <g transform="translate(780 430)">
+    <path fill="#2f5b4b" d="M0-170L36-112H18L52-58H26L64 0H-64L-26-58H-52L-18-112H-36Z"/>
+    <path fill="#7a4a2b" d="M-8 0H8V30H-8Z"/>
+  </g>
+  <path fill="#21414a" d="M540 440C620 410 720 420 810 430V480H520Z"/>
+</svg>

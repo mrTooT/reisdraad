@@ -5,7 +5,7 @@ import { destinations } from "~/destinations/index.server";
 import { defaultLocale, isLocale, localeFromPath } from "~/i18n/config";
 import { createI18n } from "~/i18n/create-i18n";
 import { formatMonth } from "~/i18n/format";
-import { Landscape } from "~/quiz/landscape";
+import { Landscape } from "~/quiz/landscape/landscape";
 import {
   any,
   answerEntries,
@@ -14,10 +14,11 @@ import {
   questions,
   readAnswers,
 } from "~/quiz/questions";
-import { Results, toResult } from "~/quiz/results";
+import { Results } from "~/quiz/results/results";
+import { toResult } from "~/quiz/results/to-result";
 import { findMatches } from "~/quiz/score";
-import "~/quiz/quiz.css";
 import type { Route } from "./+types/quiz";
+import styles from "./quiz.module.css";
 
 export function loader({ params, url }: Route.LoaderArgs) {
   const locale = isLocale(params.locale) ? params.locale : defaultLocale;
@@ -61,13 +62,13 @@ export default function Quiz({ loaderData }: Route.ComponentProps) {
       : t(`quiz.${question?.id}.${value}`);
 
   return (
-    <div className="quiz" data-results={results !== null || undefined}>
-      <Landscape answers={answers} done={results !== null} />
-      <div className="quiz-panel">
-        <div key={step} className="quiz-step">
+    <div className={styles.quiz} data-results={results !== null || undefined}>
+      <Landscape answers={answers} className={styles.landscape} />
+      <div className={styles.panel}>
+        <div key={step} className={styles.step}>
           {question ? (
             <>
-              <ol aria-hidden className="trail">
+              <ol aria-hidden className={styles.trail}>
                 {questions.map(({ id }, index) => (
                   <li
                     key={id}
@@ -75,62 +76,59 @@ export default function Quiz({ loaderData }: Route.ComponentProps) {
                   />
                 ))}
               </ol>
-              <p className="mt-3 text-muted">
+              <p className={`muted ${styles.progress}`}>
                 {t("quiz.progress", { current: step + 1, total: questions.length })}
               </p>
-              <h1
-                ref={heading}
-                tabIndex={-1}
-                className="display mt-1 text-5xl text-balance outline-none sm:text-6xl"
-              >
+              <h1 ref={heading} tabIndex={-1} className={`display ${styles.question}`}>
                 {t(`quiz.${question.id}.question`)}
               </h1>
-              <Form method="get" preventScrollReset className="mt-5">
+              <Form method="get" preventScrollReset className={styles.form}>
                 {answerEntries(answers).map(([name, value]) => (
                   <input key={`${name}-${value}`} type="hidden" name={name} value={value} />
                 ))}
                 {question.multiple ? (
                   <fieldset aria-describedby="focus-hint">
                     <legend className="sr-only">{t(`quiz.${question.id}.question`)}</legend>
-                    <p id="focus-hint" role={nothingChosen ? "alert" : undefined} className="mb-3">
+                    <p
+                      id="focus-hint"
+                      role={nothingChosen ? "alert" : undefined}
+                      className={styles.hint}
+                    >
                       {nothingChosen ? (
                         <strong>{t("quiz.focus.none")}</strong>
                       ) : (
                         t("quiz.focus.hint")
                       )}
                     </p>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className={`${styles.options} ${styles.twoColumns}`}>
                       {question.options.map((value) => (
-                        <label key={value} className="quiz-option quiz-check">
+                        <label key={value} className={`${styles.option} ${styles.check}`}>
                           <input type="checkbox" name={question.id} value={value} />
                           {optionLabel(value)}
                         </label>
                       ))}
                     </div>
-                    <button name="next" value={question.id} className="button mt-4 w-full">
+                    <button name="next" value={question.id} className={`button ${styles.next}`}>
                       {t("quiz.focus.next")}
                     </button>
                   </fieldset>
                 ) : (
                   <div
-                    className={
-                      question.id === "month"
-                        ? "grid grid-cols-2 gap-3 sm:grid-cols-3"
-                        : "grid gap-3"
-                    }
+                    className={`${styles.options} ${question.id === "month" ? styles.months : ""}`}
                   >
                     {question.options.map((value) => (
-                      <button key={value} name={question.id} value={value} className="quiz-option">
+                      <button
+                        key={value}
+                        name={question.id}
+                        value={value}
+                        className={styles.option}
+                      >
                         {optionLabel(value)}
                       </button>
                     ))}
                   </div>
                 )}
-                <button
-                  name={question.id}
-                  value={any}
-                  className="mt-4 min-h-11 cursor-pointer px-1 underline underline-offset-4"
-                >
+                <button name={question.id} value={any} className={`link ${styles.any}`}>
                   {t("quiz.any")}
                 </button>
               </Form>
@@ -139,19 +137,16 @@ export default function Quiz({ loaderData }: Route.ComponentProps) {
             <Results ref={heading} results={results ?? []} />
           )}
           {step > 0 && (
-            <p className="mt-6 flex flex-wrap gap-x-6">
+            <p className={styles.back}>
               <Link
                 to={`/${locale}/quiz${answersUntil(answers, step - 1)}`}
                 preventScrollReset
-                className="inline-flex min-h-11 items-center px-1 underline underline-offset-4"
+                className={`link tap-link ${styles.backLink}`}
               >
                 {t("quiz.back")}
               </Link>
               {results && (
-                <Link
-                  to={`/${locale}/quiz`}
-                  className="inline-flex min-h-11 items-center px-1 underline underline-offset-4"
-                >
+                <Link to={`/${locale}/quiz`} className={`link tap-link ${styles.backLink}`}>
                   {t("quiz.restart")}
                 </Link>
               )}

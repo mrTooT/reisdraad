@@ -15,22 +15,32 @@ const card = (number: number, status: string, extra: object = {}) => ({
   hasOpenPullRequest: false,
   ...extra,
 });
-const needs = (names: string) => ({ body: `Tekst\r\n\r\n## Afhankelijk van\r\n\r\n${names}\r\n\r\n## Opmerkingen\r\n\r\nx` });
+const needs = (names: string) => ({
+  body: `Tekst\r\n\r\n## Afhankelijk van\r\n\r\n${names}\r\n\r\n## Opmerkingen\r\n\r\nx`,
+});
 
 describe("starten vanaf het bord", () => {
   it("leest afhankelijkheden", () => {
-    expect(dependencies(needs("Inspiratie 01, Inspiratie 03").body)).toEqual(["Inspiratie 01", "Inspiratie 03"]);
+    expect(dependencies(needs("Inspiratie 01, Inspiratie 03").body)).toEqual([
+      "Inspiratie 01",
+      "Inspiratie 03",
+    ]);
     expect(dependencies(card(1, "Ready").body)).toEqual([]);
   });
   it("start de bovenste story in Ready en laat Backlog met rust", () => {
-    expect(plan([card(1, "Backlog"), card(5, "Ready"), card(3, "Ready")], repo).start.number).toBe(5);
+    expect(plan([card(1, "Backlog"), card(5, "Ready"), card(3, "Ready")], repo).start.number).toBe(
+      5,
+    );
     expect(plan([card(1, "Backlog")], repo).start).toBeNull();
   });
   it("start niets zolang er een story bezig is", () => {
     expect(plan([card(1, "In progress"), card(2, "Ready")], repo).start).toBeNull();
   });
   it("verplaatst een story met pull request en start de volgende", () => {
-    const result = plan([card(1, "In progress", { hasOpenPullRequest: true }), card(2, "Ready")], repo);
+    const result = plan(
+      [card(1, "In progress", { hasOpenPullRequest: true }), card(2, "Ready")],
+      repo,
+    );
     expect(result.moves[0].to).toBe("In review");
     expect(result.start.number).toBe(2);
   });
@@ -48,7 +58,11 @@ describe("starten vanaf het bord", () => {
     const started = plan([card(3, "Backlog"), card(4, "Ready")], repo, ["story/03-reisquiz"]);
     expect(started.moves.map(({ to }: { to: string }) => to)).toEqual(["In progress"]);
     expect(started.start).toBeNull();
-    const reviewed = plan([card(3, "Backlog", { hasOpenPullRequest: true }), card(4, "Ready")], repo, ["story/03-reisquiz"]);
+    const reviewed = plan(
+      [card(3, "Backlog", { hasOpenPullRequest: true }), card(4, "Ready")],
+      repo,
+      ["story/03-reisquiz"],
+    );
     expect(reviewed.moves.map(({ to }: { to: string }) => to)).toEqual(["In review"]);
     expect(reviewed.start.number).toBe(4);
   });

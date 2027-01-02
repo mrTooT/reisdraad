@@ -3,7 +3,7 @@
 1. Kopieer een bestand in `app/destinations/data` en pas alles aan.
 2. Voeg de bestemming toe aan de lijst in `app/destinations/index.server.ts`.
 3. Zet de kaart en spelden in `scripts/make-maps.mjs` en draai `node scripts/make-maps.mjs`.
-4. Teken een landschap in `app/components/scene.tsx`.
+4. Teken een landschap in `app/components/scene/svg` en voeg het toe in `scene.tsx` ernaast.
 5. Draai `npm run check`. De controle meldt een ontbrekende bron, maand of vertaling.
 6. Open elke bron zelf voordat je een pull request maakt.
 

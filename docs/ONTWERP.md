@@ -17,8 +17,8 @@ De zelfstandige reiziger die avontuur zoekt en liever een bijzondere plek betaal
 
 **Ochtendmist met de lijnen van een wandelkaart.** Gekozen door mrTooT na een knock-out tussen acht stijlen.
 
-- **Beeld:** elke bestemming heeft een eigen getekend landschap in ochtendlicht, met dikke inktlijnen zoals in een strip. Zie `app/components/scene.tsx`. Geen foto's.
-- **Kleur:** perzik als achtergrond, inktblauw voor tekst en lijnen, koraal voor spelden en route, zongeel voor nadruk, mistblauw voor water. De waarden staan in `app/app.css`.
+- **Beeld:** elke bestemming heeft een eigen getekend landschap in ochtendlicht, met dikke inktlijnen zoals in een strip. Zie `app/components/scene/svg`. Geen foto's.
+- **Kleur:** perzik als achtergrond, inktblauw voor tekst en lijnen, koraal voor spelden en route, zongeel voor nadruk, mistblauw voor water. De waarden staan in `app/styles/tokens.css`.
 - **Letters:** Barlow Condensed voor titels en feiten, Barlow voor de rest.
 - **Informatie:** feiten in kaders met een lijn van 2,5 px. Liever een kaart, balk of teken dan een alinea. Nooit alleen kleur.
 - **Kaart:** echte landsgrenzen, met spelden voor de minder bekende plekken.

@@ -1,4 +1,5 @@
-import { locales, type Locale } from "./config";
+import { locales } from "./config";
+import type { Locale } from "./config.types";
 
 /** Datum zonder tijd ("2027-05-14"). UTC voorkomt dat de dag verspringt per tijdzone. */
 export function formatDay(isoDate: string, locale: Locale): string {

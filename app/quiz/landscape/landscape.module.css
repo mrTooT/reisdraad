@@ -1,0 +1,236 @@
+/*
+ * In landscape.svg heeft elke laag een data-layer en elk los onderdeel een data-part.
+ * Alle lagen staan klaar. Ze verschijnen zodra het juiste antwoord op de svg staat.
+ */
+.landscape [data-part^="sky"] {
+  opacity: 0;
+  transition: opacity 900ms;
+}
+.landscape [data-part="sky-none"],
+.landscape[data-climate="snow"] [data-part="sky-snow"],
+.landscape[data-climate="mild"] [data-part="sky-mild"] {
+  opacity: 1;
+}
+.landscape [data-part="sun"] {
+  transform: translateY(110px);
+  transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.landscape[data-climate="sun"] [data-part="sun"] {
+  transform: none;
+}
+.landscape[data-climate="snow"] [data-part="sun"] {
+  transform: translateY(70px);
+}
+.landscape[data-climate="mild"] [data-part="sun"] {
+  transform: translateY(40px);
+}
+.landscape [data-part="ridge-back"],
+.landscape [data-part="ridge-front"],
+.landscape [data-part="ground"] {
+  transition: fill 900ms;
+}
+.landscape [data-part="ridge-back"] {
+  fill: #c99b8c;
+}
+.landscape [data-part="ridge-front"] {
+  fill: #5d858b;
+}
+.landscape [data-part="ground"] {
+  fill: #2f5660;
+}
+.landscape [data-part="shade"] {
+  fill: #12303a;
+  stroke: none;
+  opacity: 0.14;
+}
+.landscape [data-part="contour"] {
+  fill: none;
+  stroke-width: 2.5;
+  opacity: 0.55;
+}
+.landscape[data-climate="sun"] [data-part="ridge-back"] {
+  fill: #e39a7d;
+}
+.landscape[data-climate="sun"] [data-part="ridge-front"] {
+  fill: #c9745a;
+}
+.landscape[data-climate="sun"] [data-part="ground"] {
+  fill: #f0c48e;
+}
+.landscape[data-climate="snow"] [data-part="ridge-back"] {
+  fill: #94b3c0;
+}
+.landscape[data-climate="snow"] [data-part="ridge-front"] {
+  fill: #5f8799;
+}
+.landscape[data-climate="mild"] [data-part="ridge-back"] {
+  fill: #a9bf9f;
+}
+.landscape[data-climate="mild"] [data-part="ridge-front"] {
+  fill: #6d9a86;
+}
+.landscape[data-climate="mild"] [data-part="ground"] {
+  fill: #3f6b5c;
+}
+
+.landscape [data-layer] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 500ms,
+    transform 800ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+/* Links het antwoord, rechts de laag die daarbij verschijnt. */
+.landscape[data-climate="snow"] [data-layer="snowcaps"],
+.landscape[data-climate="snow"] [data-layer="snow"],
+.landscape[data-climate="sun"] [data-layer="palms"],
+.landscape[data-pace="active"] [data-layer="trail"],
+.landscape[data-pace="relaxed"] [data-layer="palms"],
+.landscape[data-pace="relaxed"] [data-layer="hammock"],
+.landscape[data-focus~="food"] [data-layer="food"],
+.landscape[data-focus~="nature"] [data-layer="nature"],
+.landscape[data-focus~="wildlife"] [data-layer="wildlife"],
+.landscape[data-focus~="culture"] [data-layer="culture"],
+.landscape[data-focus~="cities"] [data-layer="cities"],
+.landscape[data-focus~="beach"] [data-layer="beach"],
+.landscape[data-focus~="beach"] [data-layer="palms"],
+.landscape[data-budget="low"] [data-layer="tent"],
+.landscape[data-budget="middle"] [data-layer="house"],
+.landscape[data-budget="high"] [data-layer="house"],
+.landscape[data-budget="high"] [data-layer="hotel"],
+.landscape[data-month] [data-layer="birds"],
+.landscape[data-weeks] [data-layer="balloon"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Zonder beweging liggen de vlokken verspreid (cy in de svg). Met beweging beginnen ze allemaal bovenaan. */
+  .landscape [data-part="flake"] {
+    cy: 0;
+    animation: fall 7s linear infinite;
+  }
+  .landscape [data-part="flake"]:nth-child(5n + 2) {
+    animation-duration: 8s;
+  }
+  .landscape [data-part="flake"]:nth-child(5n + 3) {
+    animation-duration: 9s;
+  }
+  .landscape [data-part="flake"]:nth-child(5n + 4) {
+    animation-duration: 10s;
+  }
+  .landscape [data-part="flake"]:nth-child(5n) {
+    animation-duration: 11s;
+  }
+  .landscape [data-part="flake"]:nth-child(7n + 1) {
+    animation-delay: -1.7s;
+  }
+  .landscape [data-part="flake"]:nth-child(7n + 2) {
+    animation-delay: -4.6s;
+  }
+  .landscape [data-part="flake"]:nth-child(7n + 3) {
+    animation-delay: -7.9s;
+  }
+  .landscape [data-part="flake"]:nth-child(7n + 4) {
+    animation-delay: -2.8s;
+  }
+  .landscape [data-part="flake"]:nth-child(7n + 5) {
+    animation-delay: -6.1s;
+  }
+  .landscape [data-part="flake"]:nth-child(7n + 6) {
+    animation-delay: -8.6s;
+  }
+  .landscape [data-part="flake"]:nth-child(7n + 7) {
+    animation-delay: -3.5s;
+  }
+  .landscape [data-part="palm"] {
+    transform-origin: 0 0;
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .landscape [data-part="hammock"] {
+    transform-origin: 178px 525px;
+    animation: rock 2.8s ease-in-out infinite alternate;
+  }
+  .landscape [data-part="steam"] {
+    animation: steam 2.4s ease-in-out infinite alternate;
+  }
+  .landscape [data-part="wave"] {
+    animation: wave 4s linear infinite;
+  }
+  .landscape [data-part="balloon"] {
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .landscape [data-part="birds"] {
+    animation: fly 9s ease-in-out infinite alternate;
+  }
+  .landscape [data-part="hiker"] {
+    animation: hike 9s linear infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landscape * {
+    transition: none;
+  }
+}
+.landscape [data-part="hiker"] {
+  offset-path: path("M120 640C230 600 200 540 300 520S400 440 458 384");
+  offset-distance: 48%;
+  offset-rotate: 0deg;
+}
+@keyframes fall {
+  from {
+    transform: translate(0, -20px);
+  }
+  to {
+    transform: translate(40px, 730px);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes rock {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes steam {
+  from {
+    transform: translateY(6px);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+@keyframes wave {
+  to {
+    transform: translateX(100px);
+  }
+}
+@keyframes float {
+  to {
+    transform: translate(16px, -18px);
+  }
+}
+@keyframes fly {
+  to {
+    transform: translate(70px, -14px);
+  }
+}
+@keyframes hike {
+  from {
+    offset-distance: 22%;
+  }
+  to {
+    offset-distance: 94%;
+  }
+}

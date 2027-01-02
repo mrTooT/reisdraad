@@ -1,4 +1,5 @@
-import { good, mixed, poor, type Destination } from "../schema";
+import type { Destination } from "../destination.types";
+import { good, mixed, poor } from "../schema";
 
 /**
  * De Pacifische kust staat er bewust niet in: een groot deel heeft een rood reisadvies.

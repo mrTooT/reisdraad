@@ -1,0 +1,23 @@
+.button {
+  gap: 0.5rem;
+  width: 100%;
+  padding-inline: 1rem;
+}
+.heart {
+  flex: none;
+  width: 1.5rem;
+}
+.button[aria-pressed="true"] .heart {
+  fill: var(--color-coral);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button[aria-pressed="true"] .heart {
+    animation: pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+  }
+}
