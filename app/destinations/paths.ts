@@ -1,4 +1,4 @@
-import type { Locale } from "~/i18n/config";
+import type { Locale } from "~/i18n/config.types";
 
 /** Ook het vaste deel van de URL is per taal anders. */
 export const destinationSegment: Record<Locale, string> = {
@@ -7,5 +7,7 @@ export const destinationSegment: Record<Locale, string> = {
 };
 
 export function destinationsPath(locale: Locale, slug?: string): string {
-  return ["", locale, destinationSegment[locale], slug].filter((part) => part !== undefined).join("/");
+  return ["", locale, destinationSegment[locale], slug]
+    .filter((part) => part !== undefined)
+    .join("/");
 }

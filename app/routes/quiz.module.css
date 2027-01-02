@@ -1,0 +1,202 @@
+.quiz {
+  display: grid;
+  grid-template-rows: 36svh auto;
+}
+.quiz[data-results] {
+  grid-template-rows: 24svh auto;
+}
+.landscape {
+  width: 100%;
+  height: 100%;
+  border-block: var(--line);
+}
+.panel {
+  padding: 1.5rem 1.25rem 3rem;
+}
+@media (min-width: 64rem) {
+  .quiz,
+  .quiz[data-results] {
+    grid-template: auto / minmax(0, 1fr) minmax(0, 1fr);
+    min-height: calc(100svh - 5rem);
+  }
+  .landscape {
+    order: 1;
+    position: sticky;
+    top: 0;
+    height: calc(100svh - 5rem);
+    border-bottom: 0;
+    border-left: var(--line);
+  }
+  .panel {
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 36rem;
+    padding: 2rem 3rem 3rem 2rem;
+  }
+}
+
+.option {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.125rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+/* Op een telefoon blijft hover hangen na een tik, dan lijkt de volgende vraag al beantwoord. */
+@media (hover: hover) {
+  .option:hover {
+    background: var(--color-sun);
+  }
+}
+.option:active {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.75rem;
+  line-height: 1.15;
+}
+.check input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  accent-color: var(--color-deep);
+}
+.check:has(:checked),
+.check:active {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+.check:has(:focus-visible) {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 3px;
+}
+
+/* De route door de quiz: een stip per vraag, een vlag aan het eind. */
+.trail {
+  display: flex;
+  align-items: center;
+  max-width: 22rem;
+}
+.trail li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.trail li::before {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.trail li::after {
+  content: "";
+  flex: 1;
+  margin: 0 0.25rem;
+  border-top: 4px dotted var(--color-ink);
+  opacity: 0.3;
+}
+.trail li:last-child {
+  flex: none;
+}
+.trail li:last-child::after {
+  content: none;
+}
+.trail li[data-state="done"]::before {
+  background: var(--color-coral);
+}
+.trail li[data-state="done"]::after {
+  border-color: var(--color-coral);
+  opacity: 1;
+}
+.trail li[data-state="now"]::before {
+  width: 1.375rem;
+  height: 1.375rem;
+  background: var(--color-sun);
+}
+
+/* Elke nieuwe vraag schuift in beeld. */
+@media (prefers-reduced-motion: no-preference) {
+  .step {
+    animation: step-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .option {
+    transition: none;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+
+.progress {
+  margin-top: 0.75rem;
+}
+.question {
+  margin-top: 0.25rem;
+  font-size: 3rem;
+  line-height: 1;
+  text-wrap: balance;
+  outline: none;
+}
+.form {
+  margin-top: 1.25rem;
+}
+.hint {
+  margin-bottom: 0.75rem;
+}
+.options {
+  display: grid;
+  gap: 0.75rem;
+}
+.twoColumns,
+.months {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.next {
+  width: 100%;
+  margin-top: 1rem;
+}
+.any {
+  min-height: var(--tap);
+  margin-top: 1rem;
+  padding-inline: 0.25rem;
+  cursor: pointer;
+}
+.back {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.backLink {
+  padding-inline: 0.25rem;
+}
+
+@media (min-width: 40rem) {
+  .question {
+    font-size: 3.75rem;
+  }
+  .months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

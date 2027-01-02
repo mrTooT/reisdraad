@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -9,11 +8,13 @@ import {
   useLocation,
 } from "react-router";
 import type { Route } from "./+types/root";
-import "./app.css";
+import styles from "./root.module.css";
+import type { LayoutProps } from "./root.types";
+import "./styles/app.css";
 import { localeFromPath } from "./i18n/config";
 import { createI18n } from "./i18n/create-i18n";
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation();
   return (
     <html lang={localeFromPath(pathname)}>
@@ -43,11 +44,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const notFound = isRouteErrorResponse(error) && error.status === 404;
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <h1 className="display text-5xl">
+    <main className={`page ${styles.error}`}>
+      <h1 className={`display ${styles.title}`}>
         {t(notFound ? "error.notFound" : "error.generic")}
       </h1>
-      <a className="mt-6 inline-block underline" href="/">
+      <a className={styles.home} href="/">
         {t("error.home")}
       </a>
     </main>

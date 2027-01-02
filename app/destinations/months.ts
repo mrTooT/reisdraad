@@ -1,4 +1,4 @@
-import type { Destination } from "./schema";
+import type { Destination } from "./destination.types";
 
 /** In hoeveel gebieden is het weer goed, per maand van januari tot en met december. */
 export function goodRegionsPerMonth(regions: Destination["regions"]): number[] {

@@ -1,4 +1,4 @@
-// Maakt app/destinations/maps.ts uit Natural Earth (publiek domein, via world-atlas).
+// Maakt de landkaarten (svg) en de plek van de spelden uit Natural Earth (publiek domein, via world-atlas).
 // Nieuwe bestemming: voeg hem hieronder toe en draai `node scripts/make-maps.mjs`.
 import { readFileSync, writeFileSync } from "node:fs";
 import { feature } from "topojson-client";
@@ -65,10 +65,13 @@ function makeMap({ country, box: [west, south, east, north], pins }) {
       .flat()
       .map((ring) => {
         // Buiten beeld klemmen we vast op de rand: zelfde plaatje, veel kleiner bestand.
-        const points = ring.map(project).map(clamp).filter(([x, y], index, all) => {
-          const previous = all[index - 1];
-          return !previous || Math.hypot(x - previous[0], y - previous[1]) > 1;
-        });
+        const points = ring
+          .map(project)
+          .map(clamp)
+          .filter(([x, y], index, all) => {
+            const previous = all[index - 1];
+            return !previous || Math.hypot(x - previous[0], y - previous[1]) > 1;
+          });
         return points.length > 3 ? `M${points.map((point) => point.join(" ")).join("L")}Z` : "";
       })
       .join("");
@@ -82,25 +85,56 @@ function makeMap({ country, box: [west, south, east, north], pins }) {
     pins: Object.fromEntries(
       Object.entries(pins).map(([id, [lon, lat, side]]) => {
         const [x, y] = project([lon, lat]);
-        return [id, { x, y, side }];
+        // In procenten, zodat de spelden meeschalen met de afbeelding.
+        return [id, { x: round((x / width) * 100), y: round((y / height) * 100), side }];
       }),
     ),
   };
 }
 
-const maps = Object.fromEntries(Object.entries(config).map(([id, map]) => [id, makeMap(map)]));
-writeFileSync(
-  new URL("../app/destinations/maps.ts", import.meta.url),
-  `// Gemaakt door scripts/make-maps.mjs. Niet met de hand aanpassen.
-export interface DestinationMap {
-  height: number;
-  land: string;
-  neighbours: string;
-  pins: Record<string, { x: number; y: number; side: "left" | "right" }>;
+const toSvg = ({
+  height,
+  land,
+  neighbours,
+}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" stroke-linejoin="round">
+  <defs>
+    <path id="land" d="${land}"/>
+    <path id="neighbours" d="${neighbours}"/>
+  </defs>
+  <rect width="${width}" height="${height}" fill="#8fb9c3"/>
+${[
+  [44, "#9cc3cb"],
+  [28, "#adced3"],
+  [14, "#c3dcdd"],
+]
+  .map(
+    ([size, color]) => `  <g fill="none" stroke="${color}" stroke-width="${size}">
+    <use href="#land"/>
+    <use href="#neighbours"/>
+  </g>`,
+  )
+  .join("\n")}
+  <use href="#neighbours" fill="#e9c3a0" stroke="#b98a6b"/>
+  <use href="#land" fill="#fff3d6" stroke="#12303a" stroke-width="2.5"/>
+</svg>
+`;
+
+const maps = Object.entries(config).map(([id, map]) => [id, makeMap(map)]);
+for (const [id, map] of maps) {
+  writeFileSync(
+    new URL(`../app/components/country-map/svg/${id}.svg`, import.meta.url),
+    toSvg(map),
+  );
 }
+const layout = Object.fromEntries(
+  maps.map(([id, { height, pins }]) => [id, { width, height, pins }]),
+);
+writeFileSync(
+  new URL("../app/destinations/map-layout.ts", import.meta.url),
+  `// Gemaakt door scripts/make-maps.mjs. Niet met de hand aanpassen.
+import type { MapLayout } from "./destination.types";
 
-export const mapWidth = ${width};
-
-export const maps: Record<string, DestinationMap> = ${JSON.stringify(maps, null, 2)};
+/** Maat van elke kaart, en de plek van de spelden in procenten. */
+export const mapLayouts: Record<string, MapLayout> = ${JSON.stringify(layout, null, 2)};
 `,
 );

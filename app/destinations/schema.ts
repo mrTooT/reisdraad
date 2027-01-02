@@ -1,5 +1,7 @@
 import { z } from "zod";
-import { locales, type Locale } from "~/i18n/config";
+import type { MonthRating, MonthReason } from "./destination.types";
+import { locales } from "~/i18n/config";
+import type { Locale } from "~/i18n/config.types";
 
 const localeCodes = Object.keys(locales) as [Locale, ...Locale[]];
 
@@ -138,10 +140,6 @@ export const destinationSchema = z
       }
     }
   });
-
-export type Destination = z.infer<typeof destinationSchema>;
-export type MonthReason = (typeof monthReasons)[number];
-export type MonthRating = z.infer<typeof month>;
 
 export function good(reason: MonthReason): MonthRating {
   return { rating: "good", reason };

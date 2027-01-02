@@ -1,0 +1,58 @@
+.day {
+  padding: 1.5rem;
+}
+.place {
+  margin-top: 0.25rem;
+  font-size: 2.25rem;
+  line-height: 1.11;
+}
+
+/* De draad: verbindt alles wat op een dag gebeurt. */
+.thread {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.thread::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem auto 0.75rem 0.5rem;
+  border-left: 4px dotted var(--color-coral);
+}
+.stop {
+  position: relative;
+  padding-left: 2.5rem;
+}
+.stop::before {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--color-coral);
+}
+.stop[data-stop="do"]::before {
+  background: var(--color-sun);
+}
+.stop[data-stop="sleep"]::before {
+  background: var(--color-mist);
+}
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.556;
+}
+.text {
+  margin-top: 0.25rem;
+  line-height: 1.625;
+}
+
+@media (min-width: 40rem) {
+  .day {
+    padding: 2.25rem;
+  }
+}

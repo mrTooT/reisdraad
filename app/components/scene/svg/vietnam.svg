@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" stroke="#12303a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="sky-vietnam" x2="0" y2="1">
+      <stop stop-color="#8fb9c3"/>
+      <stop offset=".42" stop-color="#f6d6b4"/>
+      <stop offset=".75" stop-color="#f2a27c"/>
+    </linearGradient>
+    <linearGradient id="fog-vietnam" x2="0" y2="1">
+      <stop stop-color="#f9dcc0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f9dcc0" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="water-vietnam" x2="0" y2="1">
+      <stop stop-color="#e39a7d"/>
+      <stop offset=".6" stop-color="#4d7a80"/>
+    </linearGradient>
+    <radialGradient id="sun-vietnam">
+      <stop stop-color="#fff3d6"/>
+      <stop offset="1" stop-color="#ffe2b4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#sky-vietnam)" stroke="none"/>
+  <circle cx="470" cy="170" r="190" fill="url(#sun-vietnam)" stroke="none"/>
+  <circle cx="470" cy="170" r="52" fill="#fff3d6"/>
+  <path fill="#e0a78f" d="M250 318C259 213 286 168 320.5 168S385 225 400 318Z"/>
+  <path fill="#c98a78" stroke="none" d="M325 172C361 172 382 225 396 315H340C361 273 319 235.5 325 172Z"/>
+  <path fill="none" stroke-width="3" d="M295 219q7.5 15 0 30M313 255q7.5 13.5 0 27"/>
+  <path fill="#e0a78f" d="M500 318C510.2 185 540.8 128 579.9 128S653 200.2 670 318Z"/>
+  <path fill="#c98a78" stroke="none" d="M585 132C625.8 132 649.6 200.2 666 315H602C625.8 261 578.2 213.5 585 132Z"/>
+  <path fill="none" stroke-width="3" d="M551 192.6q8.5 19 0 38M571.4 238.2q8.5 17.1 0 34.2"/>
+  <path fill="#e0a78f" d="M385 318C392.2 248 413.8 218 441.4 218S493 256 505 318Z"/>
+  <path fill="#c98a78" stroke="none" d="M445 222C473.8 222 490.6 256 501 315H457C473.8 288 440.2 263 445 222Z"/>
+  <path fill="none" stroke-width="3" d="M421 252q6 10 0 20M435.4 276q6 9 0 18"/>
+  <rect y="190" width="800" height="130" fill="url(#fog-vietnam)" stroke="none"/>
+  <path fill="#7d9a9c" d="M90 322C102.6 147 140.4 72 188.7 72S279 167 300 322Z"/>
+  <path fill="#5d7d82" stroke="none" d="M195 76C245.4 76 274.8 167 296 319H216C245.4 247 186.6 184.5 195 76Z"/>
+  <path fill="none" stroke-width="3" d="M153 157q10.5 25 0 50M178.2 217q10.5 22.5 0 45"/>
+  <path fill="#7d9a9c" d="M620 322C633.8 133 675.2 52 728.1 52S827 154.6 850 322Z"/>
+  <path fill="#5d7d82" stroke="none" d="M735 56C790.2 56 822.4 154.6 846 319H758C790.2 241 725.8 173.5 735 56Z"/>
+  <path fill="none" stroke-width="3" d="M689 143.8q11.5 27 0 54M716.6 208.6q11.5 24.3 0 48.6"/>
+  <rect x="-10" y="320" width="820" height="160" fill="url(#water-vietnam)"/>
+  <path fill="none" stroke="#fff3d6" stroke-width="6" d="M430 342h92M452 360h60M440 378h40M150 372h70M176 388h46M640 364h80M668 382h44"/>
+  <g transform="translate(330 362)">
+    <path fill="#b5482f" d="M0 22C40 46 168 46 214 12C168 30 42 32 0 22Z"/>
+    <path fill="#12303a" d="M122 28V2q0-12 12-12t12 12v24z"/>
+    <path fill="#ffd9ae" d="M104-6L134-32L164-6Z"/>
+    <path fill="none" d="M146 6L184 62"/>
+  </g>
+  <path fill="#2f5660" d="M-90 470C-78.6 239 -44.4 140 -0.7 140S81 265.4 100 470Z"/>
+  <path fill="#21414a" stroke="none" d="M5 144C50.6 144 77.2 265.4 96 467H24C50.6 371 -2.6 288.5 5 144Z"/>
+  <path fill="none" stroke-width="3" d="M-33 252.2q9.5 33 0 66M-10.2 331.4q9.5 29.7 0 59.4"/>
+</svg>

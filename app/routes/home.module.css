@@ -1,0 +1,78 @@
+.home {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-bottom: 5rem;
+}
+.landscape {
+  width: 100%;
+  height: 38svh;
+  border-block: var(--line);
+}
+.intro {
+  padding: 1.5rem 1.25rem 0;
+}
+.title {
+  max-width: 14ch;
+  font-size: 3.75rem;
+  line-height: 1;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 52ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.556;
+}
+.cta {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.status {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+}
+.example {
+  margin-top: 3rem;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .intro,
+  .example {
+    padding-inline: 2rem;
+  }
+  .cta {
+    width: auto;
+  }
+}
+@media (min-width: 64rem) {
+  .home {
+    padding-inline: 2rem;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 3rem;
+    margin-top: 1rem;
+  }
+  /* In de code staat het beeld eerst, op een groot scherm rechts. */
+  .landscape {
+    order: 1;
+    height: 32rem;
+    border: var(--line);
+    border-radius: var(--radius);
+  }
+  .intro {
+    padding: 0;
+  }
+  .example {
+    max-width: 36rem;
+    padding-inline: 0;
+  }
+}
+@media (min-width: 80rem) {
+  .title {
+    font-size: 4.5rem;
+  }
+}
