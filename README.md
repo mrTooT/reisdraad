@@ -23,8 +23,10 @@ Open http://localhost:5173. Je komt vanzelf op `/nl`. `/en` werkt alleen tijdens
 ## Waar staat wat
 
 - [Plan](docs/PLAN.md): belofte, fases en keuzes
+- [Rondleiding door de code](docs/CODE.md): hoe de app werkt, met oefeningen
+- [Bestemmingen](docs/BESTEMMINGEN.md): feiten toevoegen en controleren
 - [Ontwerp](docs/ONTWERP.md): stijl en besluiten, groeit mee
 - [Onderzoek](docs/ONDERZOEK.md): markt, concurrenten en verdienmodel
 - [Stories](docs/stories): fase Inspiratie, klaar om op te pakken
-- [Nachttaak](docs/NACHTTAAK.md): opdracht voor Claude
+- [Stories laten bouwen](docs/NACHTTAAK.md): van bord naar pull request
 - [CLAUDE.md](CLAUDE.md): vaste afspraken voor Claude

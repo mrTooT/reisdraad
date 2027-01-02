@@ -4,10 +4,10 @@ Als reiziger wil ik gewoon typen wat ik zoek, zodat ik niet in hokjes hoef te de
 
 ## Acceptatiecriteria
 
-- [ ] Een zin als "zes weken natuur, niet te druk, in februari" vult de vragen uit Inspiratie 03 in
+- [ ] Een zin als "zes weken natuur, niet te druk, in februari" vult de quiz uit Inspiratie 03 in
 - [ ] Je ziet wat de app heeft begrepen en kunt dat aanpassen
 - [ ] AI vult alleen wensen in. Bestemmingen en feiten komen uit onze eigen data
-- [ ] Zonder AI of bij een fout blijft het formulier gewoon werken
+- [ ] Zonder AI of bij een fout blijft de quiz gewoon werken
 - [ ] Er is een limiet per bezoeker en tests doen geen betaalde aanroepen
 - [ ] Alle teksten staan in alle taalbestanden
 - [ ] `npm run check` slaagt

@@ -1,0 +1,102 @@
+/* Vormen die op meerdere pagina's terugkomen. Alles wat maar op een plek voorkomt, hoort bij die component. */
+.page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 40rem) {
+  .page {
+    padding-inline: 2rem;
+  }
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Een losse link, groot genoeg om op te tikken. */
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+.muted {
+  color: var(--color-muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+}
+.frame {
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.button {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.5rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--color-deep);
+  color: var(--color-surface);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+@media (hover: hover) {
+  .button:hover {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+.button-light {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+@media (hover: hover) {
+  .button-light:hover {
+    background: var(--color-deep);
+    color: var(--color-surface);
+  }
+}
+.stamp {
+  padding: 0.125rem 0.625rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.25rem;
+  font-weight: 600;
+}
+
+/* Voor en tegen: het teken zegt het ook zonder kleur. */
+.ticks li,
+.crosses li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.ticks li::before,
+.crosses li::before {
+  position: absolute;
+  left: 0;
+  top: -0.05em;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.ticks li::before {
+  content: "+" / "";
+}
+.crosses li::before {
+  content: "\2212" / "";
+  color: var(--color-rust);
+}
